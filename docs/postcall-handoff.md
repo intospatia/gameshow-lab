@@ -1,6 +1,6 @@
 # Casting Call -> Backstage post-call handoff
 
-**Status: ElevenLabs post-call webhook is verified and authenticated (November 16, 2026); Backstage capture remains deliberately opt-in.** Only fictional fixture data is in Backstage. The GPU is managed on-demand and stopped between tests.
+**Status: ElevenLabs post-call webhook verified and authenticated; one explicitly authorized fictional completed conversation was manually imported into Backstage (November 16, 2026).** Automatic capture remains deliberately opt-in, and the GPU is stopped between tests.
 
 ## Deployed components
 
@@ -57,4 +57,25 @@ After validating with fictional test data, connect a bounded schedule or a trust
 - ElevenLabs HMAC webhook is active and configured for transcript events, retries enabled.
 - **Real call test, November 16, 2026:** conversation `conv_7001m7k4nha2fxx96jaf8jqhf976`, `done`, 72 seconds, 7 messages and successful custom-LLM interaction. Supabase `function_edge_logs` contains `POST | 401` to `casting-call-postcall-intake` at `2026-11-16T21:38:18.803Z`. The receiver rejected the request before it could check demo opt-in or store data. Backstage contains only one synthetic record; no real conversation imported.
 - The original 401 was resolved after the signing secret was repasted in Supabase. **Second test:** conversation `conv_2101m7k5c0a4fxnt6698ssfkmt1y` completed normally (22 seconds, 3 turns, agent model configured with custom Qwen primary and `gpt-5.4-mini` fallback). Runpod remained stopped, and the ElevenLabs-managed fallback apparently handled the conversation. Supabase `function_edge_logs` showed `POST | 200` to `casting-call-postcall-intake` at `2026-11-16T21:49:43.370Z`. The receiver's code verifies HMAC **before** producing a 200 response; signature verification therefore passed. No ElevenLabs conversation was inserted in Backstage, consistent with the explicit-demo consent gate.
-- The exact HTTP response body (`ignored_not_opted_in` versus another 200 acknowledgement) was not captured in these logs. Do not claim the precise branch without a response-body trace. Enable a **single deliberately opt-in fictional demo** for the next persistence test, while preserving HMAC, duplicate detection, and consent controls. No live user transcript has yet been imported.
+- The exact HTTP response body (`ignored_not_opted_in` versus another 200 acknowledgement) was not captured in these logs. Do not claim the precise branch without a response-body trace. Enable a **single deliberately opt-in fictional demo** for the next persistence test, while preserving HMAC, duplicate detection, and consent controls. No non-demo conversation has been imported.
+
+## Authorized fictional development demo: manual post-call import
+
+After the successful signed HTTP 200 webhook, the user explicitly confirmed the **already-completed** 195-second conversation `conv_9301m7k5xt4se87vvr7kzmvvazep` was fictional and authorized storage as a development demo. Its original event had **not** carried an opt-in variable, so the live Edge Function appropriately declined to store it.
+
+On **2026-11-16**, we retrieved the completed transcript directly from the ElevenLabs account and inserted **only this authorized conversation** into Supabase, without editing webhook secrets, HMAC validation, consent settings, or automatic ingress.
+
+- Supabase record ID: `ea984024-c7bb-46a4-b5dc-56260b0d448d`
+- Provider conversation ID: `conv_9301m7k5xt4se87vvr7kzmvvazep`
+- `provider=elevenlabs`; `demo_only=true`
+- `consent_context=explicit_post_call_fictional_demo_authorization`
+- `processing_status=received`, **not yet queued for n8n processing**
+- Source metadata records `import_method=manual_authorized_post_call`, the explicit after-call authorization context, and the provenance from the ElevenLabs conversation API.
+- One original provider transcript containing 15 turns, plus 15 normalized `backstage_turns` (seven participant / eight agent). Verification query returned **0 mismatched speaker or message fields**.
+- The conversation carries agent version `agtvrsn_7401m7k5asq2em48v0mzbak23rx6`, and the ElevenLabs transcript attributes seven agent messages to hosted `gpt-5.4-mini` and one initial agent message to `custom-llm`. Runpod was stopped.
+- **Zero `backstage_dote_drafts` created.** No approval UI or AI Rep memory has been activated.
+
+**Limit:** This verifies manual, user-authorized transcript preservation, not the automatic signed webhook's `backstage_demo` consent path. For the next full integration test, provide a controlled fictional opt-in at conversation initiation and enable only bounded demo ingestion. Keep this user's completed conversation out of any future youth dataset.
+
+**Retention:** Backstage v0.1 does not yet auto-expire transcripts. Implement explicit deletion and backup-retention handling before accepting ordinary participant material.
+
