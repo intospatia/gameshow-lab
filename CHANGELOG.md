@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-11-16 | Melu voice feedback: synthesis-first Rep v2
+
+- Reviewed actual 255-second ElevenLabs conversation `conv_2601m7k8w9e9es79qpx9ct6341hb`; the developer identified pronunciation, forced oral source citations, repeated "draft" wording, and vague third-person analysis without concrete storytelling/context.
+- Updated **only the private Melu Rep prompt** to tell coherent, source-grounded, cross-Dote stories with measured interpretation and speak source numbers only when requested. Preserved the six permitted Dotes, excluded Dote 4, and left the authored Supabase records unchanged.
+- Revised ElevenLabs version `agtvrsn_2501m7k99w3xfy19t06cdkcj4tya`; simulation suite `suite_0101m7k9aq59fnkayv6k6c1pp2k1`: 3 passed / 0 failed (teamwork synthesis, contextual communication story, Dote 4 refusal). Voice pronunciation is **unverified**: ElevenLabs has no attached pronunciation dictionary and recorded audio was disabled.
+- Created private Supabase notebook [Melu | Dotes and permissions](https://supabase.com/dashboard/project/fpmpjammhmlpqfnkcfwp/explorer/notebook/3299f0e7-d483-4ad6-bc87-b3a15ac7554b) with seven-Dote overview, five-field records, and synthetic provenance. No RLS permissions were opened.
+- Longer-term fix: permission-aware runtime retrieval and an explicitly proposed, author-reviewable synthesis layer with private source mappings. The current ElevenLabs KB remains a static six-Dote snapshot.
+- See `docs/melu-ai-rep-demo.md` for full findings, implementation locations and owners.
+
+
 ## 2026-11-16 | Melu's private fictional voice Rep
 
 - Imported Melu's seven complete canonical fictional Dotes into separate protected Supabase `demo_personas`, `demo_source_sessions`, and `demo_completed_dotes` tables. Verified **7/7 exact** five-field matches with the original source.
