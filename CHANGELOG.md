@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-11-16 | Jessi and Cyrus private AI Rep demonstrations
+
+- Imported the canonical **21 Jessi** (Second Act) and **35 Cyrus** (Third Act) fictional Dotes into Supabase `gameshow-backstage-dev`, preserving all five Do/Observe/Tell/Explore/Show fields, source prompts, categories, simulated `visibility` and `rep_may_use`. **56/56 verified exact** against the persona sources and canonical CSV. Imported matching `demo_source_sessions` that explicitly document **no original live voice session**, audio, transcript, or independently verified artifact.
+- Created private, authenticated ElevenLabs voice Reps: Jessi `agent_9901m7kb30erer4tybhtn6a96sn9` and Cyrus `agent_9201m7kb39wxfvss283emhe3s424`, both on hosted GPT-5.4-mini, with no voice recording, one-day retention, constrained concurrency, and no tools or write/approval actions.
+- First prompt/KB configurations used the simulated internal-group audience: Jessi **18** and Cyrus **21** Rep Yes + Public/My group Dotes. Initial **5/5 tests passed per agent**, but manual inspection caught **a failure the automated evaluator missed**: Jessi refused public disclosure of a My group stretching Dote and then paraphrased its content.
+- Fixed the issue at the knowledge input boundary by replacing both snapshots **in place** with **Public AND Rep Yes only** data: Jessi **14 Dotes** and Cyrus **20 Dotes**. Updated prompts; verified the two knowledge documents contain exactly the authorized headings and no excluded Dote. Final follow-up suites **3/3 passed per agent**, including targeted audience-leak and source-grounding checks; manually inspected actual replies.
+- All 63 fictional Dotes (including Melu's seven) remain privately inspectable in Supabase. Added new project notebooks [Jessi](https://supabase.com/dashboard/project/fpmpjammhmlpqfnkcfwp/explorer/notebook/a64075f5-906c-4df1-949e-07d08db98b96) and [Cyrus](https://supabase.com/dashboard/project/fpmpjammhmlpqfnkcfwp/explorer/notebook/65662367-1832-482e-abcb-447ac01933ef) with five-part source texts, permissions and synthetic provenance.
+- Reorganized the Lab **additively**, keeping existing URLs: `demos/ai-reps/README.md`, individual Jessi/Cyrus/Melu demo notes, `permissions.md`, and exact nonsecret versioned active prompts under `agents/`. The root README now indexes all three voice Reps.
+- This remains a static, manually refreshed source snapshot, **not live or revocable authorization**. Do not use group-only Melu data for public responses. Future work: audience-scoped server-side retrieval before inference, invalidation of cached sources, source/approval review, human voice QA and youth safeguards.
+
+
 ## 2026-11-16 | Casting Call conversation-first voice design, research aligned
 
 - Reopened the 44-page `Casting Call: Building Your AI Rep` research report (Nov 11, 2026), especially Appreciative Inquiry without compulsory positivity, motivational interviewing only in a user-chosen direction, bounded active listening, concrete description, nonleading questions, and privacy/consent boundaries.
