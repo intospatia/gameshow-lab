@@ -24,9 +24,10 @@
         "Validate incomplete Dote",
         "Save unapproved draft",
         "Expand source-linked notes",
-        "Save candidate notes"
+        "Save candidate notes",
+        "Mark conversation ready for review"
       ],
-      "description": "Validate model output; save only unapproved candidates with source references."
+      "description": "Verify grounded extraction, save unapproved notes and drafts, and mark the conversation for review."
     }
   ],
   "nodes": [
@@ -237,6 +238,46 @@
           ]
         }
       }
+    },
+    {
+      "name": "Mark conversation ready for review",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1320,
+        300
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "authentication": "secretKey",
+        "tableId": "backstage_conversations",
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $json.conversation_id }}"
+            },
+            {
+              "keyName": "processing_status",
+              "condition": "eq",
+              "keyValue": "queued"
+            }
+          ]
+        },
+        "dataToSend": "defineBelow",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "processing_status",
+              "fieldValue": "review_needed"
+            }
+          ]
+        }
+      }
     }
   ],
   "connections": {
@@ -311,6 +352,17 @@
         [
           {
             "node": "Save candidate notes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save candidate notes": {
+      "main": [
+        [
+          {
+            "node": "Mark conversation ready for review",
             "type": "main",
             "index": 0
           }
