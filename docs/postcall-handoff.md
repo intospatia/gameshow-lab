@@ -8,7 +8,7 @@
 - HTTPS receiver: `https://fpmpjammhmlpqfnkcfwp.supabase.co/functions/v1/casting-call-postcall-intake`
 - Receiver source: `supabase/functions/casting-call-postcall-intake/index.ts` (version 2)
 - n8n worker: [Casting Call 03 | Backstage queue (manual)](https://intospatia.app.n8n.cloud/workflow/recrmygWREhw6hPT), inactive
-- n8n worker snapshot: `n8n/casting-call-03-backstage-queue-draft.json`
+- n8n worker snapshot: `n8n/casting-call-03-backstage-queue-draft.json` (nine nodes, including status transition)
 - Existing Supabase migration: `20261116191302_create_backstage_v01.sql`
 
 ## 1. Register the ElevenLabs post-call webhook (administrator step)
@@ -34,11 +34,11 @@ A known, signed callback without the opt-in returns `ignored_not_opted_in` and d
 
 ## 3. Configure the n8n worker
 
-In n8n Cloud, create a **Supabase credential** for the project server-side, naming it `Casting Call Backstage Supabase`. Use a project secret/server key within the n8n credential vault, not a workflow parameter. Attach it to the three Supabase nodes in workflow 03. The existing Runpod HTTP credential is already referenced in its Qwen HTTP node; verify that credential connection in n8n.
+In n8n Cloud, create a **Supabase credential** for the project server-side, naming it `Casting Call Backstage Supabase`. Use a project secret/server key within the n8n credential vault, not a workflow parameter. Attach it to the four Supabase nodes in workflow 03. The existing Runpod HTTP credential is already referenced in its Qwen HTTP node; verify that credential connection in n8n.
 
 Do not activate workflow 03 yet. It is manual-only, and the Runpod GPU must be running and warmed before testing. Qwen responses still need an integration test against the real node outputs and database JSON columns. If the GPU is stopped, queued transcripts stay in Supabase.
 
-After validating with fictional test data, connect a bounded schedule or a trusted internal trigger to process queued jobs, with idempotency and failure/retry protection. Do not schedule the current v0.1 workflow without those measures: it currently inserts a version-1 draft and notes, then **does not update the conversation's queued status**.
+After validating with fictional test data, connect a bounded schedule or a trusted internal trigger to process queued jobs, with idempotency and failure/retry protection. Do not schedule the current v0.1 workflow without those measures: it now attempts a queued-to-review status transition after saving notes, but has not yet been tested end-to-end; re-execution and partial-failure handling still need review.
 
 ## 4. Known limitations and safety requirements
 
