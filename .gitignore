@@ -1,0 +1,26 @@
+# Credentials and sensitive content
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials/
+secrets/
+logs/
+transcripts/
+audio/
+backups/
+local-data/
+*.sqlite
+*.db
+*.mp3
+*.wav
+*.m4a
+*.ogg
+node_modules/
+__pycache__/
+.pytest_cache/
+.supabase/
+.DS_Store
