@@ -14,6 +14,12 @@ Casting Call is the conversational entrance. Backstage stores original conversat
 - Backstage is being added through the `gameshow-backstage-dev` Supabase project.
 - No live voice-to-Backstage handoff, participant approval UI, or persistent personal AI Rep is implemented yet.
 
+## A deliberate design feature: portable compute
+
+**The model and participant-authored work outlive the GPU serving them.** Casting Call keeps Qwen's weight files and gateway bootstrap on a separate network volume, canonically records prompts and specs in GitHub, and stores Backstage records in Supabase. We rent GPU Pods on demand and replace a Pod when host capacity is unavailable. On 16 November 2026 we mounted the **same volume onto a new RTX 4090 Pod** and verified model inference without migrating model files. This confirms cross-Pod portability in one datacenter, not yet a change of GPU model or cross-region failover.
+
+See [ADR 0002: replaceable on-demand GPU compute](docs/decisions/0002-replaceable-on-demand-gpu-compute.md) and [Runpod operations](runpod/README.md).
+
 ## Dotes
 
 A Dote has **Do, Observe, Tell, Explore, Show**. An emerging Dote can have missing fields. A transcript, AI-generated note, or draft is not an approved Dote.
