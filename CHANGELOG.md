@@ -1,12 +1,19 @@
 # Changelog
 
+## 2026-11-16 | Successful voice call, webhook delivery reached Supabase
+
+- Casting Call voice test completed successfully (72 seconds, 7 messages), through Qwen on the replacement Pod.
+- ElevenLabs sent the post-call transcript webhook to Supabase, but the endpoint responded HTTP 401 during HMAC verification at 21:38 UTC. No real conversation was stored in Backstage; the database still contains only the fictional fixture.
+- Verified receiver HMAC algorithm against ElevenLabs documentation; likely secret mismatch remains to be checked. HTTP 401 is not retried by ElevenLabs.
+- Stopped the rented GPU after testing to prevent further compute billing. No transcript approval or AI Rep memory was activated.
+
 ## 2026-11-16 | Replaceable rented GPU and persistent model store
 
 - Demonstrated that GPU Pod host scarcity does not destroy the model, boot scripts, or gateway source: remounted unchanged `rm9hutpbm3` onto new RTX 4090 Pod `7u2zt8q4tsuge9` at $0.89/hour.
 - Verified model cache, authenticated health, prewarm, and external Qwen3.5-9B inference through the replacement Pod.
 - Repointed ElevenLabs custom LLM base URL and rotated its gateway secret without recording token values in Git.
 - Recorded architecture decision as an explicit *feature*: persistent open-weight models / data, on-demand interchangeable computing capacity. Caveat: model portability between different GPU families is not yet tested; volume remains tied to EU-RO-1.
-- Signed webhook delivery and n8n draft-extraction workflow remain untested on this replacement Pod; All three n8n workflows repointed to the new Pod URL; shared n8n bearer credential still needs secret rotation.
+- All three n8n workflows repointed to the new Pod URL; shared n8n bearer credential still needs secret rotation.
 
 ## 2026-11-16 | Backstage v0.1 foundation
 
