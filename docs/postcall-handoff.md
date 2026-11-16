@@ -1,12 +1,12 @@
 # Casting Call -> Backstage post-call handoff
 
-**Status: staged but not live (November 16, 2026).** Only fictional fixture data is in Backstage. The Runpod GPU is stopped.
+**Status: real conversation and webhook delivery tested; signature mismatch currently blocks ingest (November 16, 2026).** Only fictional fixture data is in Backstage. The GPU is managed on-demand and should be stopped between tests.
 
 ## Deployed components
 
 - Supabase project: `gameshow-backstage-dev` (`fpmpjammhmlpqfnkcfwp`)
 - HTTPS receiver: `https://fpmpjammhmlpqfnkcfwp.supabase.co/functions/v1/casting-call-postcall-intake`
-- Receiver source: `supabase/functions/casting-call-postcall-intake/index.ts` (version 2)
+- Receiver source: `supabase/functions/casting-call-postcall-intake/index.ts` (deployed version 3)
 - n8n worker: [Casting Call 03 | Backstage queue (manual)](https://intospatia.app.n8n.cloud/workflow/recrmygWREhw6hPT), inactive
 - n8n worker snapshot: `n8n/casting-call-03-backstage-queue-draft.json` (nine nodes, including status transition)
 - Existing Supabase migration: `20261116191302_create_backstage_v01.sql`
@@ -17,7 +17,7 @@ In the ElevenLabs workspace developer / Agents webhook settings, create an **HMA
 
 **Never paste this secret into ChatGPT or commit it to GitHub.**
 
-No ElevenLabs webhook is registered as of this writing. Nothing automatically calls the receiver.
+ElevenLabs webhook **Gameshow Backstage - Post Call** is registered, enabled and assigned to post-call transcript events with HMAC authentication and retries; no audio webhooks. A real completed conversation was delivered to the Supabase URL on November 16, but the receiver returned HTTP 401. Do not recreate the webhook casually, as its signing secret would change.
 
 ## 2. Enable the demo intake deliberately
 
@@ -51,8 +51,10 @@ After validating with fictional test data, connect a bounded schedule or a trust
 
 ## Verification log
 
-- Supabase Edge Function deployed successfully, version 2; source committed to GitHub.
-- n8n worker created as eight nodes; verified saved and **inactive**.
+- Supabase Edge Function deployed successfully, version 3; source committed to GitHub.
+- n8n worker has nine nodes; saved and **inactive**. All three inactive Runpod HTTP URLs are pointed to replacement Pod `7u2zt8q4tsuge9`, but their shared n8n bearer credential still requires updating.
 - Supabase query: only one synthetic test conversation, status `review_needed`; no ElevenLabs conversation has been ingested.
-- ElevenLabs webhook listing: empty (requires dashboard creation).
-- No remotely delivered signed post-call test has yet been verified.
+- ElevenLabs HMAC webhook is active and configured for transcript events, retries enabled.
+- **Real call test, November 16, 2026:** conversation `conv_7001m7k4nha2fxx96jaf8jqhf976`, `done`, 72 seconds, 7 messages and successful custom-LLM interaction. Supabase `function_edge_logs` contains `POST | 401` to `casting-call-postcall-intake` at `2026-11-16T21:38:18.803Z`. The receiver rejected the request before it could check demo opt-in or store data. Backstage contains only one synthetic record; no real conversation imported.
+- The current receiver implements the same `HMAC-SHA256(timestamp + "." + raw body)` verification pattern documented by ElevenLabs. A mismatch in the saved signing secret is a leading explanation, but other signature-format/timestamp issues are possible. **Next fix:** verify the exact signing secret in Supabase Edge Function secrets against the webhook's original creation secret; if unavailable, deliberately regenerate/recreate the webhook and immediately save its new secret as `ELEVENLABS_WEBHOOK_SECRET`. Never paste secrets into chat or Git.
+- ElevenLabs does not retry HTTP 401 even with retries enabled. After fixing authentication, send one explicit fictional demo call and verify a 200 response such as `ignored_not_opted_in`. Separately enable demo-specific storage with explicit opt-in; do not loosen authentication or bypass consent gates to make the test pass.
