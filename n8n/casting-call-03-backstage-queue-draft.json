@@ -97,7 +97,7 @@
       ],
       "parameters": {
         "method": "POST",
-        "url": "https://bycnvvuy1j0qr5-8000.proxy.runpod.net/v1/chat/completions",
+        "url": "https://7u2zt8q4tsuge9-8000.proxy.runpod.net/v1/chat/completions",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpTemplatedCustomAuth",
         "sendBody": true,
