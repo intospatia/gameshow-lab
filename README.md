@@ -21,18 +21,28 @@ See [conversation-first agent instructions](agents/casting-call-conversation-fir
 ### Backstage: sources, permissions, and review
 
 - **Working:** Private Supabase development tables for original conversations, individual turns, source-linked notes, and incomplete, **unapproved** Dote drafts.
-- **Working:** Separate private demo tables hold Melu's seven complete, fictional canonical Dotes with Do, Observe, Tell, Explore, Show, source provenance, visibility, and Rep-use permissions.
+- **Working:** Separate private fictional persona tables hold **63 complete Dotes** across Melu (7), Jessi (21), and Cyrus (35). All five elements, canonical provenance, visibility, and Rep-use permissions are preserved and source-verified.
 - **Not yet built:** A participant-facing approval UI, real participant identity and deletion controls, or automatic permission-aware retrieval and memory governance.
 
 See [Backstage handoff](docs/postcall-handoff.md), [Melu demo schema](supabase/schema/demo_persona_dotes_v01.sql), and the relevant files under `supabase/`.
 
-### Melu: private fictional AI Rep
+### Fictional AI Representatives: Melu, Jessi, Cyrus
 
-- **Working:** A separate authenticated ElevenLabs agent answers naturally from a **static, permission-filtered** snapshot of six permitted Melu Dotes.
-- **Verified in automated tests:** Source-grounded narrative synthesis and refusal to use Dote 4, which is marked `Rep may use: No`.
-- **Not yet built:** Live Supabase-backed retrieval, automatic invalidation when permissions change, or a real person's enduring and revocable AI Rep.
+Three separate, **authenticated and private** ElevenLabs voice Reps demonstrate how structured Dotes can support natural, source-grounded storytelling across different Life Acts. Each uses hosted GPT-5.4-mini and a STATIC, permission-filtered snapshot from Supabase.
 
-See [Melu AI Rep demo and test record](docs/melu-ai-rep-demo.md).
+| Persona | Dotes in Supabase | Dotes loaded into voice Rep | Access scope |
+| --- | ---: | ---: | --- |
+| Melu, First Act | 7 | 6 | Group-only / private test; not for public outputs |
+| Jessi, Second Act | 21 | 14 | Public + Rep-use Yes only |
+| Cyrus, Third Act | 35 | 20 | Public + Rep-use Yes only |
+
+**Why Jessi and Cyrus are Public-only:** Early automated tests passed while Jessi's Rep still paraphrased a `My group` Dote in response to a request for public use. We corrected the *data supplied to the model*, not just its instructions: only Public/Rep-Yes records are now loaded. Targeted tests passed afterward, and their responses were inspected. All remaining Dotes stay private in Supabase.
+
+- [Start with the AI Rep demos and test guide](demos/ai-reps/README.md)
+- [Permission boundaries and the leakage finding](demos/ai-reps/permissions.md)
+- [Melu's original test record](docs/melu-ai-rep-demo.md)
+
+**Not built:** Live audience-specific retrieval, automatic cache invalidation, participant review/approval, or a deployed lasting personal AI Rep. A passing simulation is not a complete privacy or safety test.
 
 ### Arena
 
@@ -55,8 +65,12 @@ Backstage (development)
     Original transcript + turns -> unapproved notes and draft Dotes
     Separate fictional completed-Dote collection + per-Dote permissions
 
-Melu Rep (private demonstration)
-    Six allowed Dotes -> static ElevenLabs knowledge snapshot -> voice response
+Fictional Rep demonstrations (separate authenticated ElevenLabs agents)
+    Melu: 6 group-only, Rep Yes Dotes -> static private voice snapshot
+    Jessi: 14 Public + Rep Yes Dotes -> static voice snapshot
+    Cyrus: 20 Public + Rep Yes Dotes -> static voice snapshot
+
+All other sample Dotes remain private in Supabase; no live per-audience retrieval yet
 
 Planned, not connected end-to-end
     Authorized automatic ingest -> participant review / approval
@@ -67,6 +81,7 @@ The two n8n demo workflows for Dote drafting and bounded Rep tasks are **saved b
 
 ## Repository guide
 
+- [`demos/`](demos/README.md) — AI Rep index, fictional persona demo playbooks and explicit permission rules
 - `agents/` — versioned live prompts, conversational design, and rollback baselines
 - `docs/` — integration notes, test findings, architectural decisions, and research links
 - `supabase/` — database and privacy boundaries for Backstage and fictional demos
