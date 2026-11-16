@@ -1,6 +1,6 @@
 # Casting Call -> Backstage post-call handoff
 
-**Status: real conversation and webhook delivery tested; signature mismatch currently blocks ingest (November 16, 2026).** Only fictional fixture data is in Backstage. The GPU is managed on-demand and should be stopped between tests.
+**Status: ElevenLabs post-call webhook is verified and authenticated (November 16, 2026); Backstage capture remains deliberately opt-in.** Only fictional fixture data is in Backstage. The GPU is managed on-demand and stopped between tests.
 
 ## Deployed components
 
@@ -17,7 +17,7 @@ In the ElevenLabs workspace developer / Agents webhook settings, create an **HMA
 
 **Never paste this secret into ChatGPT or commit it to GitHub.**
 
-ElevenLabs webhook **Gameshow Backstage - Post Call** is registered, enabled and assigned to post-call transcript events with HMAC authentication and retries; no audio webhooks. A real completed conversation was delivered to the Supabase URL on November 16, but the receiver returned HTTP 401. Do not recreate the webhook casually, as its signing secret would change.
+ElevenLabs webhook **Gameshow Backstage - Post Call** is registered, enabled and assigned to post-call transcript events with HMAC authentication and retries; no audio webhooks. The first completed conversation was delivered but rejected with HTTP 401. After the user corrected `ELEVENLABS_WEBHOOK_SECRET` in Supabase, a second completed conversation was delivered and accepted with HTTP 200. Do not recreate the working webhook unnecessarily, as its signing secret would change.
 
 ## 2. Enable the demo intake deliberately
 
@@ -56,5 +56,5 @@ After validating with fictional test data, connect a bounded schedule or a trust
 - Supabase query: only one synthetic test conversation, status `review_needed`; no ElevenLabs conversation has been ingested.
 - ElevenLabs HMAC webhook is active and configured for transcript events, retries enabled.
 - **Real call test, November 16, 2026:** conversation `conv_7001m7k4nha2fxx96jaf8jqhf976`, `done`, 72 seconds, 7 messages and successful custom-LLM interaction. Supabase `function_edge_logs` contains `POST | 401` to `casting-call-postcall-intake` at `2026-11-16T21:38:18.803Z`. The receiver rejected the request before it could check demo opt-in or store data. Backstage contains only one synthetic record; no real conversation imported.
-- The current receiver implements the same `HMAC-SHA256(timestamp + "." + raw body)` verification pattern documented by ElevenLabs. A mismatch in the saved signing secret is a leading explanation, but other signature-format/timestamp issues are possible. **Next fix:** verify the exact signing secret in Supabase Edge Function secrets against the webhook's original creation secret; if unavailable, deliberately regenerate/recreate the webhook and immediately save its new secret as `ELEVENLABS_WEBHOOK_SECRET`. Never paste secrets into chat or Git.
-- ElevenLabs does not retry HTTP 401 even with retries enabled. After fixing authentication, send one explicit fictional demo call and verify a 200 response such as `ignored_not_opted_in`. Separately enable demo-specific storage with explicit opt-in; do not loosen authentication or bypass consent gates to make the test pass.
+- The original 401 was resolved after the signing secret was repasted in Supabase. **Second test:** conversation `conv_2101m7k5c0a4fxnt6698ssfkmt1y` completed normally (22 seconds, 3 turns, agent model configured with custom Qwen primary and `gpt-5.4-mini` fallback). Runpod remained stopped, and the ElevenLabs-managed fallback apparently handled the conversation. Supabase `function_edge_logs` showed `POST | 200` to `casting-call-postcall-intake` at `2026-11-16T21:49:43.370Z`. The receiver's code verifies HMAC **before** producing a 200 response; signature verification therefore passed. No ElevenLabs conversation was inserted in Backstage, consistent with the explicit-demo consent gate.
+- The exact HTTP response body (`ignored_not_opted_in` versus another 200 acknowledgement) was not captured in these logs. Do not claim the precise branch without a response-body trace. Enable a **single deliberately opt-in fictional demo** for the next persistence test, while preserving HMAC, duplicate detection, and consent controls. No live user transcript has yet been imported.
