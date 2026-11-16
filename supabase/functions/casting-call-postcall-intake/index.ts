@@ -112,7 +112,7 @@ Deno.serve(async (request: Request) => {
       webhook_type: "post_call_transcription",
       status: data.status
     },
-    original_transcript: cleanTranscript,
+    original_transcript: data.transcript,
     processing_status: "queued"
   };
   let savedId: string;
