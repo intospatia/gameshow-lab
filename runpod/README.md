@@ -10,7 +10,7 @@ Qwen3.5 9B is served by Ollama through a bearer-protected FastAPI, OpenAI-compat
 - Open-weight model: `qwen3.5:9b`, cached at `/workspace/casting-call-models`.
 - Bootstrap: `bash /workspace/casting-call-start.sh`; persistent sources include `casting-call-bootstrap.sh` and `casting_call_gateway.py`.
 - Public proxy base for **ElevenLabs**: `https://7u2zt8q4tsuge9-8000.proxy.runpod.net/v1`.
-- Full **n8n** chat-completions URL: `https://7u2zt8q4tsuge9-8000.proxy.runpod.net/v1/chat/completions`. **Inactive n8n workflows still need endpoint + credential synchronization before testing.**
+- Full **n8n** chat-completions URL: `https://7u2zt8q4tsuge9-8000.proxy.runpod.net/v1/chat/completions`. **All three inactive n8n workflows have the correct new URL, but their saved HTTP credential still requires secret rotation before testing.**
 - Credentials: new Pod gateway secret was generated and stored in Runpod environment and the existing ElevenLabs secret reference, not Git. The old n8n auth credential is **not** confirmed to match the new Pod.
 - Verified: authenticated local `/healthz` HTTP 200 with `qwen3.5:9b`, Ollama model listing, successful model prewarm, and one successful external HTTPS inference.
 - Not yet verified: complete real-time voice conversation or signed transcript delivery on this replacement Pod.
