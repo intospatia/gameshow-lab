@@ -20,6 +20,14 @@ Casting Call is the conversational entrance. Backstage stores original conversat
 
 See [ADR 0002: replaceable on-demand GPU compute](docs/decisions/0002-replaceable-on-demand-gpu-compute.md) and [Runpod operations](runpod/README.md).
 
+## Melu's private AI Rep demonstration
+
+A separate, authenticated ElevenLabs voice Rep now answers questions about the fictional persona **Melu** using only six Dotes authorized for Rep use in her sample collection. Seven completed fictional Dotes and seven simulated completion records are stored in private Supabase demo tables, separate from unapproved Casting Call drafts. The five source fields matched exactly on all seven imports. Two synthetic tests passed: mural-story source tracing and refusal to disclose an excluded Dote.
+
+The voice agent uses a **static, permission-filtered Supabase snapshot** in ElevenLabs, not yet live or automatically revocable retrieval. It is not a public-facing agent, a real person's voice, or a production approval workflow.
+
+See [Melu's AI Rep demonstration notes](docs/melu-ai-rep-demo.md).
+
 ## Dotes
 
 A Dote has **Do, Observe, Tell, Explore, Show**. An emerging Dote can have missing fields. A transcript, AI-generated note, or draft is not an approved Dote.
