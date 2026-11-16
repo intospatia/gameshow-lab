@@ -51,7 +51,7 @@ This is not a guarantee of instant failover. A machine without available capacit
 - **Datacenter constraint:** the current network volume is tied to **EU-RO-1**, and can only be mounted by GPU Pods compatible with that location. Cross-region switching needs an additional copy/sync strategy or object storage, not just a different Pod ID.
 - **Availability remains real:** new Pod capacity is also limited; this architecture enables recovery options but does not reserve capacity or promise zero downtime.
 - **Cloud proxy is Pod-specific:** ElevenLabs and n8n currently point at Pod-derived URLs. A later stable gateway / router could preserve a constant URL and hide host changes.
-- **Secrets require careful rotation:** the old n8n HTTP credential cannot automatically be assumed valid for a newly provisioned gateway; update its stored credential before exercising the extraction workflows.
+- **Secrets require careful rotation:** all three inactive n8n HTTP URLs are now updated to the new Pod. Their shared **n8n vault credential still contains the previous Pod's bearer token**, so its secret must be rotated before any extraction test.
 - **Ephemeral runtime:** network volume alone does not recreate active processes or Python package state, so the bootstrap is an explicit testable step.
 - **Storage is not sovereign ownership:** the current volume is still a vendor-managed service; future data/compute cooperatives or distributed storage would need separate design and evaluation.
 - **This test reused an RTX 4090 on a new host:** true heterogeneous GPU portability is a next milestone, not yet verified.
