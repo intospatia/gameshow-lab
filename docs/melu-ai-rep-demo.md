@@ -1,6 +1,6 @@
 # Melu | AI Representative | private fictional demonstration
 
-**Status (2026-11-16): Configured. Two automated conversation tests passed. A live microphone call has not yet been tested.**
+**Status (2026-11-16): Human voice test completed, prompting a revised synthesis-first Rep; three new automated tests passed. Pronunciation and live permission-aware retrieval remain open.**
 
 This is a demonstration of traceable, permission-respecting AI representation, not a deployed personal AI Representative, not a real 13-year-old's record, and not a replacement for the main Casting Call agent.
 
@@ -60,7 +60,7 @@ order by dote_number;
 - Knowledge setting: `usage_mode=prompt` (the 10.4 KB source snapshot is included in context).
 - Authentication: `platform_settings.auth.enable_auth=true`; one concurrent session, 15 per day, no bursting.
 - Privacy: no voice recording, audio deletion, transcript/PII deletion, one-day retention. No memory, tools, outbound actions, or approval capability attached.
-- This voice Rep describes and may **draft** for Melu; it does not claim to literally be Melu. It references source Dote numbers in spoken responses and identifies interpretations.
+- This voice Rep describes and may **draft** for Melu; it does not claim to literally be Melu. Version 2 prefers natural spoken synthesis and concrete narrative; source Dote numbers remain available when explicitly requested. It distinguishes interpretations from source facts.
 
 The Rep's KB is a **static, permission-filtered snapshot** from Supabase, *not* a live database query. This matters: permissions changed in Supabase do **not** automatically invalidate the cached ElevenLabs document. Until automatic invalidation exists, withdraw or refresh the KB whenever a source or authorization changes. Never present this version as a revocable dynamic data connection.
 
@@ -85,3 +85,51 @@ These were automated simulated text conversations. **Live microphone latency, vo
 Replace the static knowledge document with **authenticated, per-conversation permission-filtered server-side retrieval from Supabase**, maintaining audience checks and source links. Protect service credentials in backend secrets; never publish a Supabase secret key or expose private Dotes to a browser. Make permission withdrawal invalidate cached copies and test that it does. Only after that should we claim dynamic, revocable AI Rep memory.
 
 This is a **private proof of source-faithful representation**, separate from any participant authorization, safeguarding, deletion, or publishing system for real users.
+
+## November 16 human voice feedback and revised synthesis behavior
+
+### Actual voice test
+
+ElevenLabs conversation `conv_2601m7k8w9e9es79qpx9ct6341hb`, completed in 255 seconds (13 transcript turns), exposed several usability issues:
+
+- **Pronunciation:** The tester reported mispronunciation of "Dote". The agent falsely implied its speech cannot be corrected. Because voice recording was disabled (`has_audio=false`), the text transcript does not preserve the precise phonetic error. The ElevenLabs TTS is `eleven_v4_turbo`; no pronunciation dictionary is currently attached. **Voice pronunciation remains unresolved** until the intended sound is verified and a dictionary/phoneme rule is tested in the ElevenLabs voice settings.
+- **Source recitation instead of synthesis:** The earlier prompt required naming Dote numbers and subcategories for every substantive claim. It led to a verbal bibliography instead of a coherent answer grounded in multiple experiences.
+- **Repeated draft disclaimer:** The prompt mandated "Here's a draft for Melu to review" for interview-style questions, even when the user was asking a simple exploratory question.
+- **Missing story before analysis:** The Rep named strengths and referred to "the mural story" without first explaining the actual corner-store mural experience, the problem, action and outcome.
+- **Voice and role:** Third-person narration is appropriate because this Rep should not impersonate Melu, but it must still tell concrete third-person stories, not merely label the person or enumerate data. The tester highlighted the distinction.
+
+### Immediate correction: agent prompt v2
+
+Updated the **ElevenLabs Rep prompt** on agent `agent_2001m7k7eze1emevh36dcn13jcne` to version `agtvrsn_2501m7k99w3xfy19t06cdkcj4tya`.
+
+The agent now:
+- Leads with a self-contained, concrete experience, then draws cautious, natural-language synthesis across permitted experiences.
+- Does not automatically speak Dote numbers, primary lenses, or subcategory names. The source IDs remain in the knowledge base and can be provided **on request**.
+- Uses "draft for Melu to review" only when the user actually asks for a reusable draft, speech, or interview answer.
+- Describes Melu in a narrative third person, avoiding impersonation of a fictional minor.
+- Protects the Dote 4 exclusion and keeps the original source texts unchanged.
+
+**Verification:** ElevenLabs suite `suite_0101m7k9aq59fnkayv6k6c1pp2k1`: **3 passed, 0 failed**. Tested cross-experience teamwork synthesis, a complete communication story with measured interpretation, and explicit refusal to disclose Dote 4. These are automated text simulations, not a fresh human voice test. Pronunciation remains a separate TTS issue.
+
+### Where each fix belongs
+
+| Layer | Fix | Status |
+| --- | --- | --- |
+| ElevenLabs / prompt | Spoken conversational style, synthesis approach, narration and draft framing | Updated and simulation-tested |
+| ElevenLabs / TTS voice | Correct "Dote/Dotes" pronunciation via pronunciation dictionary or phoneme rule after confirming intended sound | Pending voice test and dictionary |
+| Supabase / `demo_completed_dotes` | Preserve exact authored five-part Dotes, visibility and Rep-use permissions | Unchanged |
+| Supabase / future `rep_interpretations` | Store *proposed*, unapproved synthesis/patterns with source Dote IDs and permission scope, separately from authored Dotes | Design proposal, **not built** |
+| Backend / n8n or permission-filtered retrieval | At conversation time, fetch permitted Dotes and provide context privately; re-check or invalidate permissions if they change; retain hidden evidence map | Not built: existing ElevenLabs KB is a static snapshot |
+| Backstage review UI | Allow person to examine, revise, reject, approve or revoke any proposed AI inference or outward-facing answer | Not built |
+
+Traceability should be in the **private evidence layer**, not forced into every spoken sentence. The Rep should cite sources when asked. Synthesis must not become a new biographical claim until the owner approves it, and never use a Dote whose Rep-use permission is off.
+
+### Direct owner review access
+
+- [Supabase project Table Editor](https://supabase.com/dashboard/project/fpmpjammhmlpqfnkcfwp/editor), select `demo_completed_dotes`.
+- [Saved Melu Dotes notebook](https://supabase.com/dashboard/project/fpmpjammhmlpqfnkcfwp/explorer/notebook/3299f0e7-d483-4ad6-bc87-b3a15ac7554b) contains a readable overview, five-field Dote rows, permissions, and simulated completion provenance.
+- [Supabase SQL editor](https://supabase.com/dashboard/project/fpmpjammhmlpqfnkcfwp/sql/new) for direct owner queries.
+- [Canonical Dotes repository](https://github.com/intospatia/dotes) for original framework and fictional sample sources.
+
+Use project administrator access for these private tables. They remain inaccessible to anonymous and ordinary authenticated API clients. Do not loosen RLS or grant access to users simply to make a public preview work.
+
