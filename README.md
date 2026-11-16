@@ -1,59 +1,85 @@
-# Gameshow | Casting Call
+# Gameshow Lab
 
-**The voice-first entry point to the AI that represents you.**
+**Working experiments toward the AI that represents you.**
 
-This private repository holds Gameshow's Casting Call prototype and the emerging Backstage experience.
+This is Gameshow's **private development laboratory**, not the public Gameshow product. It holds prototypes, research-informed interaction design, data schemas, test fixtures, integration notes, and architectural decisions for participant-controlled AI Representatives (AI Reps).
 
-Casting Call is the conversational entrance. Backstage stores original conversations, source-linked working notes, unresolved questions, and incomplete Dote drafts. The participant's AI Representative is a separate permissioned component.
+Gameshow is a playful app and game-based competition to build the AI that represents you. The Lab explores how that becomes possible while preserving authorship, consent, provenance, and portability.
 
-## Verified prototype
+## Current demonstrations
 
-- ElevenLabs handles speech and conversational timing.
-- Qwen3.5 9B, an Apache 2.0 open-weight language model, runs via Ollama on a rented Runpod GPU.
-- n8n has two separate synthetic-test workflows: unapproved Dote drafting and bounded AI Rep tasks.
-- Backstage is being added through the `gameshow-backstage-dev` Supabase project.
-- No live voice-to-Backstage handoff, participant approval UI, or persistent personal AI Rep is implemented yet.
+### Casting Call: conversational authorship
 
-## A deliberate design feature: portable compute
+- **Working:** ElevenLabs voice conversations, with custom Qwen3.5-9B inference on on-demand Runpod GPUs and a hosted ElevenLabs model as fallback.
+- **Working:** A signed ElevenLabs post-call webhook reaches the Supabase Edge Function and passes signature verification.
+- **Working in development:** One explicitly authorized fictional conversation was manually imported into Backstage with all 15 original turns verified. A successfully delivered webhook alone does **not** authorize persistence.
+- **Research-informed:** The live Casting Call prompt now supports open check-ins, practical help, optional reflective conversation, and unapproved spoken five-part Dote drafts. It does not force every encounter into a lesson or a record.
+- **Not yet built:** End-to-end automatic pre-consented Dote capture, review, approval, and participant-controlled persistence.
 
-**The model and participant-authored work outlive the GPU serving them.** Casting Call keeps Qwen's weight files and gateway bootstrap on a separate network volume, canonically records prompts and specs in GitHub, and stores Backstage records in Supabase. We rent GPU Pods on demand and replace a Pod when host capacity is unavailable. On 16 November 2026 we mounted the **same volume onto a new RTX 4090 Pod** and verified model inference without migrating model files. This confirms cross-Pod portability in one datacenter, not yet a change of GPU model or cross-region failover.
+See [conversation-first agent instructions](agents/casting-call-conversation-first-v2-2026-11-16.md), [post-call handoff](docs/postcall-handoff.md), and the [previous prompt baseline](agents/casting-call-pre-conversational-design-baseline-2026-11-16.md).
 
-See [ADR 0002: replaceable on-demand GPU compute](docs/decisions/0002-replaceable-on-demand-gpu-compute.md) and [Runpod operations](runpod/README.md).
+### Backstage: sources, permissions, and review
 
-## Melu's private AI Rep demonstration
+- **Working:** Private Supabase development tables for original conversations, individual turns, source-linked notes, and incomplete, **unapproved** Dote drafts.
+- **Working:** Separate private demo tables hold Melu's seven complete, fictional canonical Dotes with Do, Observe, Tell, Explore, Show, source provenance, visibility, and Rep-use permissions.
+- **Not yet built:** A participant-facing approval UI, real participant identity and deletion controls, or automatic permission-aware retrieval and memory governance.
 
-A separate, authenticated ElevenLabs voice Rep now answers questions about the fictional persona **Melu** using only six Dotes authorized for Rep use in her sample collection. Seven completed fictional Dotes and seven simulated completion records are stored in private Supabase demo tables, separate from unapproved Casting Call drafts. The five source fields matched exactly on all seven imports. Two synthetic tests passed: mural-story source tracing and refusal to disclose an excluded Dote.
+See [Backstage handoff](docs/postcall-handoff.md), [Melu demo schema](supabase/schema/demo_persona_dotes_v01.sql), and the relevant files under `supabase/`.
 
-The voice agent uses a **static, permission-filtered Supabase snapshot** in ElevenLabs, not yet live or automatically revocable retrieval. It is not a public-facing agent, a real person's voice, or a production approval workflow.
+### Melu: private fictional AI Rep
 
-See [Melu's AI Rep demonstration notes](docs/melu-ai-rep-demo.md).
+- **Working:** A separate authenticated ElevenLabs agent answers naturally from a **static, permission-filtered** snapshot of six permitted Melu Dotes.
+- **Verified in automated tests:** Source-grounded narrative synthesis and refusal to use Dote 4, which is marked `Rep may use: No`.
+- **Not yet built:** Live Supabase-backed retrieval, automatic invalidation when permissions change, or a real person's enduring and revocable AI Rep.
 
-## Dotes
+See [Melu AI Rep demo and test record](docs/melu-ai-rep-demo.md).
 
-A Dote has **Do, Observe, Tell, Explore, Show**. An emerging Dote can have missing fields. A transcript, AI-generated note, or draft is not an approved Dote.
+### Arena
 
-## Architecture
+The game-based challenge environment is part of the Gameshow product vision. It is **not yet implemented** in this laboratory.
+
+## Architecture at a glance
 
 ```text
-Live voice:  ElevenLabs <-> Runpod gateway <-> Ollama / Qwen3.5
-After call:  ElevenLabs signed webhook -> n8n -> Supabase Backstage
-Extraction:  n8n -> Runpod / Qwen -> source-linked candidate notes
-Later:       review + explicit approval -> authorized AI Rep
+Casting Call voice
+    ElevenLabs ASR/TTS + conversation orchestration
+        |-- Custom open-weight Qwen3.5-9B on rented Runpod GPU (when running)
+        \-- ElevenLabs-hosted backup LLM
+
+After-call transport (working)
+    ElevenLabs signed webhook
+        -> Supabase Edge Function (HMAC verification + consent gate)
+        -> Backstage, only when explicitly authorized
+
+Backstage (development)
+    Original transcript + turns -> unapproved notes and draft Dotes
+    Separate fictional completed-Dote collection + per-Dote permissions
+
+Melu Rep (private demonstration)
+    Six allowed Dotes -> static ElevenLabs knowledge snapshot -> voice response
+
+Planned, not connected end-to-end
+    Authorized automatic ingest -> participant review / approval
+        -> purpose-scoped live retrieval -> AI Rep -> correction / withdrawal
 ```
 
-The after-call pipeline is planned; it is not yet active. We deliberately keep n8n out of the low-latency voice loop.
+The two n8n demo workflows for Dote drafting and bounded Rep tasks are **saved but inactive**. They have been tested with synthetic input; they do not yet process all live Casting Call sessions. n8n is kept out of the low-latency voice loop.
 
-## Working locations
+## Repository guide
 
-- `supabase/migrations/`: database structure and access restrictions
-- `prompts/`: canonical prompts and draft extraction instructions
-- `schemas/`: JSON schema for emerging Dotes and process notes
-- `fixtures/`: fictional data used only for tests
-- `docs/`: architecture, build record, privacy and next steps
-- `n8n/`, `runpod/`: integration notes, without secrets
+- `agents/` — versioned live prompts, conversational design, and rollback baselines
+- `docs/` — integration notes, test findings, architectural decisions, and research links
+- `supabase/` — database and privacy boundaries for Backstage and fictional demos
+- `prompts/` and `schemas/` — five-part Dote extraction specifications and structured outputs
+- `fixtures/` — synthetic examples and test material
+- `n8n/` and `runpod/` — orchestration and replaceable GPU operations, without credentials
 
-## Privacy and development boundaries
+See [ADR 0002: replaceable on-demand GPU compute](docs/decisions/0002-replaceable-on-demand-gpu-compute.md), [Runpod operations](runpod/README.md), and [Changelog](CHANGELOG.md).
 
-Private, development-only. Use fictional or deliberately non-sensitive adult demo material. Keep credentials, raw participant transcripts, model weights and backups out of Git. RLS is enabled on all Backstage tables, with no anonymous or ordinary authenticated client access in v0.1.
+## Boundaries
 
-**License:** not selected. This repository should remain private until reviewed.
+**Private, development-only.** Use only fictional or deliberately authorized, non-sensitive adult test material. No youth outreach or real participant onboarding is authorized by these demos. Do not put credentials, raw participant transcripts, model weights, or backups into GitHub.
+
+A conversation is **not** an approved Dote. An unapproved draft is **not** permission for an AI Rep to use it. A Dote's visibility setting and its Rep-use permission are **separate**. A knowledge snapshot is not live or automatically revocable. Do not claim controls have been implemented until they have been verified.
+
+**License:** Not selected for this repository. The separate canonical Dotes framework and fictional sample corpus have their own attribution and license. Keep this repository private until its licensing and release scope are reviewed.
