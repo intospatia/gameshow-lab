@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-11-16 | Consent-authorized fictional conversation stored in Backstage
+
+- The user explicitly confirmed that Casting Call conversation `conv_9301m7k5xt4se87vvr7kzmvvazep` was fictional and authorized storing its transcript as a development demo **after the call**.
+- Manually retrieved the original 15-turn ElevenLabs transcript through the authenticated provider connection and imported it once, without changing the webhook's live consent gate.
+- Stored one `backstage_conversations` record as `provider=elevenlabs`, `demo_only=true`, `processing_status=received`, and `consent_context=explicit_post_call_fictional_demo_authorization`. Provenance notes this was an authorized **manual import**, not a signed automatic opt-in ingestion.
+- Saved seven participant turns and eight agent turns as source-linked `backstage_turns`. Verified **15 of 15 turns** agree with the original source, with zero mismatched text/speaker fields.
+- **No Dote draft or approval generated.** Original synthetic fixture preserved. No participant content, audio, or secrets placed in GitHub.
+- Next end-to-end test: opt-in for a future fictional call *before* the call, signed post-call intake, then optional queued extraction with user review and deletion/retention controls.
+
+
 ## 2026-11-16 | Post-call signing fixed and hosted LLM fallback exercised
 
 - After re-entering the ElevenLabs webhook signing secret in Supabase, a 22-second, 3-turn Casting Call conversation finished successfully with the Runpod GPU stopped.
