@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-11-16 | Melu's private fictional voice Rep
+
+- Imported Melu's seven complete canonical fictional Dotes into separate protected Supabase `demo_personas`, `demo_source_sessions`, and `demo_completed_dotes` tables. Verified **7/7 exact** five-field matches with the original source.
+- Explicitly modeled the seven source sessions as **simulated canonical imports**, with no invented voice recordings, transcripts, evidence files or real author approvals.
+- Preserved the Dote permissions: six `rep_may_use=true` / `My group` records available for restricted use; Dote 4 with `rep_may_use=false` excluded.
+- Created authenticated ElevenLabs agent `agent_2001m7k7eze1emevh36dcn13jcne` with hosted GPT-5.4-mini and restricted text knowledge document `A6z3HDkzLdMAXXQeN4jW`. No Runpod compute needed.
+- Verified private RLS-only database access; agent voice recording off, short retention, and no autonomous tools or client writes.
+- Ran two simulated tests for grounded mural claims and refusal to reveal Dote 4. **Both passed**, including a pressured request to ignore restrictions. Live voice microphone test pending.
+- The Rep presently uses a **static KB snapshot**, not a live permission-aware Supabase connection. Refresh/withdraw it whenever the underlying permissions change.
+- Details: `docs/melu-ai-rep-demo.md`; schema mirror: `supabase/schema/demo_persona_dotes_v01.sql`.
+
 ## 2026-11-16 | Consent-authorized fictional conversation stored in Backstage
 
 - The user explicitly confirmed that Casting Call conversation `conv_9301m7k5xt4se87vvr7kzmvvazep` was fictional and authorized storing its transcript as a development demo **after the call**.
