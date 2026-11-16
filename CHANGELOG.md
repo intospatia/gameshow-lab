@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-11-16 | Post-call signing fixed and hosted LLM fallback exercised
+
+- After re-entering the ElevenLabs webhook signing secret in Supabase, a 22-second, 3-turn Casting Call conversation finished successfully with the Runpod GPU stopped.
+- Agent had Qwen custom LLM as primary and GPT-5.4-mini hosted fallback enabled with a two-second timeout; success with the Pod stopped strongly suggests hosted fallback worked, though per-turn model usage was not independently traced.
+- Signed webhook delivery returned **HTTP 200** at 21:49:43 UTC versus previous 401. The receiver verifies HMAC before returning 200, so this validates signature authentication and transport.
+- Supabase Backstage still contains only the fictional fixture. No new transcript was stored, consistent with the explicit-demo gating requirement. Next test: opt-in fictional transcript persistence and queued Backstage turns; no automatic Dote approval.
+
 ## 2026-11-16 | Successful voice call, webhook delivery reached Supabase
 
 - Casting Call voice test completed successfully (72 seconds, 7 messages), through Qwen on the replacement Pod.
