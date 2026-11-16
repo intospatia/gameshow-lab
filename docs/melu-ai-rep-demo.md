@@ -133,3 +133,12 @@ Traceability should be in the **private evidence layer**, not forced into every 
 
 Use project administrator access for these private tables. They remain inaccessible to anonymous and ordinary authenticated API clients. Do not loosen RLS or grant access to users simply to make a public preview work.
 
+
+
+## Audience-scope caution learned from Jessi/Cyrus (November 16, 2026)
+
+Melu's six Rep-allowed fictional Dotes are all **My group**, not Public. This existing private, authenticated agent is intended only for internal development. **Do not use it to create public-facing biographies, letters, demonstrations, videos or external-facing statements from those records.**
+
+The additional Jessi and Cyrus agents surfaced a general limitation: Jessi's initial model paraphrased a group-only Dote when asked for a public bio despite instructions to keep it private. The automated judge still marked the test passed. The correction for Jessi and Cyrus was to restrict their input documents to Public + Rep Yes before model inference. Melu has no Public Dotes, so the current Melu voice agent remains group-only and private, not a public-demo source. A future public-safe Melu Rep requires fresh audience choices and server-side permission filtering before the model sees the source text.
+
+See [the shared AI Rep permission design record](../demos/ai-reps/permissions.md) and [three-persona demo index](../demos/ai-reps/README.md).
