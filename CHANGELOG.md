@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-11-16 | Casting Call conversation-first voice design, research aligned
+
+- Reopened the 44-page `Casting Call: Building Your AI Rep` research report (Nov 11, 2026), especially Appreciative Inquiry without compulsory positivity, motivational interviewing only in a user-chosen direction, bounded active listening, concrete description, nonleading questions, and privacy/consent boundaries.
+- Reviewed available ElevenLabs voice calls: a 72-second UI-issues conversation, a 22-second webhook test and a 195-second yoga-to-Dote conversation. Also used the Nov 15 first voice prototype build record, which summarizes a 333-second, 29-turn call whose full transcript is no longer returned by the provider.
+- Preserved original live instructions in `agents/casting-call-pre-conversational-design-baseline-2026-11-16.md`.
+- Replaced the Casting Call first message with an open invitation to chat, ask, or explore without requiring a meaningful story.
+- Rewrote agent instructions around user-controlled conversational modes, optional Dote drafting (including spoken unsaved five-part preview), no compulsory learning or praise, accurate attribution/uncertainty, corrections, user-chosen change goals, and clear limits on saving, webhooks and session memory.
+- Kept Qwen3.5-9B custom primary and ElevenLabs GPT-5.4-mini hosted fallback, raised spoken-output max tokens to 360, and disabled TTS Expressive Mode after a simulation still produced bracketed `[slow]` stage directions.
+- Verified 8/8 initial simulated tests, 8/9 in a follow-up suite (one evaluation inconclusive because the test user never gave the required correction), then 2/2 focused integrity-and-repair tests. Final voice prompt version: `agtvrsn_6301m7kaddp8e6tvg16k9px3kng3`. Not yet rechecked by a live mic session or on a running Qwen GPU.
+- **Separate operational risk:** current agent settings permit unlimited transcript retention and auth is disabled, unlike the short-retention settings documented in the Nov 15 record. These settings were not changed by this conversation-design task; audit them before any youth or nonfiction user testing.
+- Full updated instructions and test links: `agents/casting-call-conversation-first-v2-2026-11-16.md`.
+
+
 ## 2026-11-16 | Melu voice feedback: synthesis-first Rep v2
 
 - Reviewed actual 255-second ElevenLabs conversation `conv_2601m7k8w9e9es79qpx9ct6341hb`; the developer identified pronunciation, forced oral source citations, repeated "draft" wording, and vague third-person analysis without concrete storytelling/context.
