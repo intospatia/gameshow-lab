@@ -1,0 +1,45 @@
+# Gameshow | Casting Call
+
+**The voice-first entry point to the AI that represents you.**
+
+This private repository holds Gameshow's Casting Call prototype and the emerging Backstage experience.
+
+Casting Call is the conversational entrance. Backstage stores original conversations, source-linked working notes, unresolved questions, and incomplete Dote drafts. The participant's AI Representative is a separate permissioned component.
+
+## Verified prototype
+
+- ElevenLabs handles speech and conversational timing.
+- Qwen3.5 9B, an Apache 2.0 open-weight language model, runs via Ollama on a rented Runpod GPU.
+- n8n has two separate synthetic-test workflows: unapproved Dote drafting and bounded AI Rep tasks.
+- Backstage is being added through the `gameshow-backstage-dev` Supabase project.
+- No live voice-to-Backstage handoff, participant approval UI, or persistent personal AI Rep is implemented yet.
+
+## Dotes
+
+A Dote has **Do, Observe, Tell, Explore, Show**. An emerging Dote can have missing fields. A transcript, AI-generated note, or draft is not an approved Dote.
+
+## Architecture
+
+```text
+Live voice:  ElevenLabs <-> Runpod gateway <-> Ollama / Qwen3.5
+After call:  ElevenLabs signed webhook -> n8n -> Supabase Backstage
+Extraction:  n8n -> Runpod / Qwen -> source-linked candidate notes
+Later:       review + explicit approval -> authorized AI Rep
+```
+
+The after-call pipeline is planned; it is not yet active. We deliberately keep n8n out of the low-latency voice loop.
+
+## Working locations
+
+- `supabase/migrations/`: database structure and access restrictions
+- `prompts/`: canonical prompts and draft extraction instructions
+- `schemas/`: JSON schema for emerging Dotes and process notes
+- `fixtures/`: fictional data used only for tests
+- `docs/`: architecture, build record, privacy and next steps
+- `n8n/`, `runpod/`: integration notes, without secrets
+
+## Privacy and development boundaries
+
+Private, development-only. Use fictional or deliberately non-sensitive adult demo material. Keep credentials, raw participant transcripts, model weights and backups out of Git. RLS is enabled on all Backstage tables, with no anonymous or ordinary authenticated client access in v0.1.
+
+**License:** not selected. This repository should remain private until reviewed.
