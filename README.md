@@ -11,6 +11,7 @@ Gameshow is a playful app and game-based competition to build the AI that repres
 ### Casting Call: conversational authorship
 
 - **Working:** ElevenLabs voice conversations, with custom Qwen3.5-9B inference on on-demand Runpod GPUs and a hosted ElevenLabs model as fallback.
+- **Verified 17 November:** A private Runpod template starts the cached Ollama runtime, warms Qwen3.5-9B, and launches the authenticated gateway on a fresh Pod. All 13 synthetic gateway checks passed. Attaching the existing volume, supplying the gateway credential, and reconnecting client URLs remain explicit deployment steps. See [Runpod operations](runpod/README.md) and the [tested template source and results](runpod/templates/v1/README.md).
 - **Working:** A signed ElevenLabs post-call webhook reaches the Supabase Edge Function and passes signature verification.
 - **Working in development:** One explicitly authorized fictional conversation was manually imported into Backstage with all 15 original turns verified. A successfully delivered webhook alone does **not** authorize persistence.
 - **Research-informed:** The live Casting Call prompt now supports open check-ins, practical help, optional reflective conversation, and unapproved spoken five-part Dote drafts. It does not force every encounter into a lesson or a record.
@@ -98,3 +99,4 @@ See [ADR 0002: replaceable on-demand GPU compute](docs/decisions/0002-replaceabl
 A conversation is **not** an approved Dote. An unapproved draft is **not** permission for an AI Rep to use it. A Dote's visibility setting and its Rep-use permission are **separate**. A knowledge snapshot is not live or automatically revocable. Do not claim controls have been implemented until they have been verified.
 
 **License:** Not selected for this repository. The separate canonical Dotes framework and fictional sample corpus have their own attribution and license. Keep this repository private until its licensing and release scope are reviewed.
+

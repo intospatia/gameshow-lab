@@ -1,6 +1,6 @@
 # ADR 0002: Durable storage, replaceable on-demand GPU compute
 
-**Date:** 2026-11-16  
+**Date:** 2026-11-16; implementation update 2026-11-17  
 **Status:** Accepted and demonstrated for same-datacenter Pod replacement  
 **Scope:** Casting Call open-weight model serving; not a production SLA
 
@@ -29,10 +29,11 @@ This is not a guarantee of instant failover. A machine without available capacit
 | Layer | Durable across Pod replacement? | Location / implication |
 |---|---|---|
 | Model weight files | **Yes** | Runpod network volume `rm9hutpbm3`, EU-RO-1 |
-| Serving / bootstrap source | **Yes** | Same network volume; version-control these files in GitHub next |
+| Serving / bootstrap source | **Yes** | Same network volume; tested v1 source now versioned under `runpod/templates/v1/` |
+| Pinned Ollama binary and Python environment | **Yes, with this setup** | Cached separately on the network volume; reused by the tested template |
 | Canonical prompts, schemas, decisions | **Yes** | Private GitHub repository |
 | Backstage conversation and draft database | **Yes** | Separate Supabase project |
-| GPU/CPU host and container filesystem | **No** | Disposable; regenerate runtime on new Pod |
+| GPU/CPU host and container filesystem | **No** | Disposable; template reconnects the cached runtime on a new Pod |
 | In-memory model preload / processes | **No** | Restart Ollama/gateway and prewarm |
 | Runpod Pod ID / HTTPS proxy hostname | **No** | New Pod requires endpoint updates unless a stable routing layer is added |
 | Gateway bearer token | **Not automatically** | Rotated as a deployment secret; **never** committed |
@@ -52,7 +53,7 @@ This is not a guarantee of instant failover. A machine without available capacit
 - **Availability remains real:** new Pod capacity is also limited; this architecture enables recovery options but does not reserve capacity or promise zero downtime.
 - **Cloud proxy is Pod-specific:** ElevenLabs and n8n currently point at Pod-derived URLs. A later stable gateway / router could preserve a constant URL and hide host changes.
 - **Secrets require careful rotation:** all three inactive n8n HTTP URLs are now updated to the new Pod. Their shared **n8n vault credential still contains the previous Pod's bearer token**, so its secret must be rotated before any extraction test.
-- **Ephemeral runtime:** network volume alone does not recreate active processes or Python package state, so the bootstrap is an explicit testable step.
+- **Ephemeral processes:** the 17 November template reuses cached Ollama binaries and a persistent Python environment, then starts and warms the services automatically. The volume alone still does not recreate running processes. See the implementation update below.
 - **Storage is not sovereign ownership:** the current volume is still a vendor-managed service; future data/compute cooperatives or distributed storage would need separate design and evaluation.
 - **This test reused an RTX 4090 on a new host:** true heterogeneous GPU portability is a next milestone, not yet verified.
 
@@ -61,9 +62,20 @@ This is not a guarantee of instant failover. A machine without available capacit
 1. Check the capacity and rate of GPUs available in the volume's datacenter.
 2. Deploy a compatible **Secure Cloud on-demand** Pod and attach the pre-existing `/workspace` network volume at creation; do not create a second model-store volume.
 3. Configure a fresh strong secret in the Pod environment via protected channels. Never put secrets in command history, logs, screenshots or the repo.
-4. Run `bash /workspace/casting-call-start.sh`, check authenticated health and model inference.
+4. Prefer private template `luamj6h7tf`, which runs `/workspace/casting-call-template/v1/start.py` automatically; wait for `CASTING_CALL_READY`, then verify authenticated health and inference. The older manual start script remains a legacy path.
 5. Repoint ElevenLabs' **base URL ending in `/v1`**; n8n HTTP Request nodes use the full `/v1/chat/completions` URL, with a matching n8n vault credential.
 6. Test an intentionally fictional live conversation and its signed post-call delivery only with demo opt-in.
 7. Stop the Pod promptly when not testing. Keep the model volume, GitHub specs, and Supabase records.
 
 **Principle for future iterations:** The person and their authored Dotes should not be disposable because a GPU, cloud host, or vendor becomes unavailable.
+
+## Implementation update: 17 November 2026
+
+Private template `luamj6h7tf` was created and tested on a fresh RTX 4090 Pod using the existing 20 GB volume. Ollama 0.40.16 is now cached on the volume alongside the existing model and Python environment. A new foreground supervisor starts Ollama, warms Qwen3.5-9B, starts the existing authenticated gateway, and monitors both processes. It performs no model pull or dependency installation during normal startup.
+
+The fresh Pod reached readiness in approximately 70 seconds after script startup. All 13 local/public authentication, JSON, SSE, and GPU-residency checks passed. The test used a temporary credential; both temporary Pods were stopped and removed. The three existing Pods remained stopped.
+
+This extends the same-datacenter replacement demonstration to a saved template with automatic service startup. It does **not** demonstrate heterogeneous GPU support, stable URLs, automatic provisioning of the existing secret, or new end-to-end ElevenLabs/n8n behavior. The volume and gateway credential must be supplied when launching, and client URLs updated for the new Pod. The previously documented n8n credential mismatch remains unresolved.
+
+Evidence and exact deployed source: [template runbook](../../runpod/templates/v1/README.md), [startup supervisor](../../runpod/templates/v1/start.py), and [verification results](../../runpod/templates/v1/verification.json).
+

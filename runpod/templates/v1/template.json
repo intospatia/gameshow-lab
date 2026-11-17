@@ -1,0 +1,23 @@
+{
+  "name": "Casting Call - Qwen3.5 9B - persistent startup v1",
+  "public": false,
+  "serverless": false,
+  "category": "NVIDIA",
+  "image": "runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404",
+  "disk": 20,
+  "ports": [
+    "8000/http"
+  ],
+  "entrypoint": [
+    "python3",
+    "-u",
+    "/workspace/casting-call-template/v1/start.py"
+  ],
+  "cmd": [],
+  "env": {
+    "CASTING_CALL_MODEL": "qwen3.5:9b",
+    "CASTING_CALL_API_TOKEN": ""
+  },
+  "startJupyter": false,
+  "startSsh": false
+}

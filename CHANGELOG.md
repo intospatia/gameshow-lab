@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-11-17 | Reusable Runpod template and fresh-launch verification
+
+- Created private Pod template **Casting Call - Qwen3.5 9B - persistent startup v1**, ID `luamj6h7tf`, using the existing PyTorch/Ubuntu image and `rm9hutpbm3` network volume in EU-RO-1.
+- Cached pinned Ollama **0.40.16** binary/libraries on that volume after verifying the official release archive SHA-256. Added a foreground startup supervisor and a snapshot of the existing authenticated gateway. Normal launches reuse the runtime, Python environment, and Qwen3.5-9B files without downloads or installation.
+- Created fresh RTX 4090 test Pod `4sbc0p8wru38m2` from the saved template. Readiness was logged approximately **70 seconds** after startup. All **13 synthetic checks passed**, including missing/wrong credential rejection, authenticated health, JSON completion, full SSE response with `[DONE]`, and GPU residency. Warm public stream first text: 0.512 seconds; this is not a full voice-latency benchmark.
+- Used a new temporary test credential. Automatic approval review blocked copying the existing gateway token, so credential provisioning remains a launch requirement. The known n8n credential mismatch was not fixed, and existing client URLs were not changed. No new end-to-end voice, post-call, or n8n test is claimed.
+- Stopped and removed the temporary setup/test Pods. Confirmed the three original Casting Call Pods remain stopped; retained the existing volume and private template.
+- Added the [source snapshot, launch instructions, and validation evidence](runpod/templates/v1/README.md), updated [Runpod operations](runpod/README.md), and extended [ADR 0002](docs/decisions/0002-replaceable-on-demand-gpu-compute.md). No secrets, participant content, or model weights are in the committed files.
+
 ## 2026-11-16 | Jessi and Cyrus private AI Rep demonstrations
 
 - Imported the canonical **21 Jessi** (Second Act) and **35 Cyrus** (Third Act) fictional Dotes into Supabase `gameshow-backstage-dev`, preserving all five Do/Observe/Tell/Explore/Show fields, source prompts, categories, simulated `visibility` and `rep_may_use`. **56/56 verified exact** against the persona sources and canonical CSV. Imported matching `demo_source_sessions` that explicitly document **no original live voice session**, audio, transcript, or independently verified artifact.
@@ -84,3 +93,4 @@
 - Verified access restrictions and seeded one fictional, three-turn conversation with an incomplete unapproved Dote.
 - Preserved working Casting Agent v1 prompt and proposed extraction prompt.
 - No real participant transcripts imported; no signed post-call ingestion or review UI deployed.
+

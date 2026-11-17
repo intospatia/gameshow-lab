@@ -1,0 +1,73 @@
+{
+  "pod_id": "4sbc0p8wru38m2",
+  "checks": [
+    {
+      "check": "local rejects missing token",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "check": "local rejects wrong token",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "check": "local authenticated health",
+      "passed": true
+    },
+    {
+      "check": "local JSON completion",
+      "passed": true,
+      "seconds": 0.2,
+      "response": "CASTING_CALL_TEMPLATE_OK"
+    },
+    {
+      "check": "local SSE content type",
+      "passed": true
+    },
+    {
+      "check": "local complete SSE response",
+      "passed": true,
+      "first_text_seconds": 0.124,
+      "seconds": 0.165,
+      "response": "CASTING_CALL_TEMPLATE_OK"
+    },
+    {
+      "check": "public rejects missing token",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "check": "public rejects wrong token",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "check": "public authenticated health",
+      "passed": true
+    },
+    {
+      "check": "public JSON completion",
+      "passed": true,
+      "seconds": 0.329,
+      "response": "CASTING_CALL_TEMPLATE_OK"
+    },
+    {
+      "check": "public SSE content type",
+      "passed": true
+    },
+    {
+      "check": "public complete SSE response",
+      "passed": true,
+      "first_text_seconds": 0.512,
+      "seconds": 0.56,
+      "response": "CASTING_CALL_TEMPLATE_OK"
+    },
+    {
+      "check": "model resident on GPU",
+      "passed": true,
+      "size_vram": 5862210928
+    }
+  ],
+  "passed": true
+}
