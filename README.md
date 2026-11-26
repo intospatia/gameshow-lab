@@ -14,6 +14,10 @@ The November 25, 2026 recovery kit can reconstruct the fictional Backstage devel
 
 To repeat the offline check from a repository checkout, run `python3 recovery/scripts/validate.py`. Packaging checks verified all 63 fictional Dotes and the exact permission-filtered positions for Melu (6 private-group), Jessi (14 public) and Cyrus (20 public). A clean PostgreSQL rebuild and historical backup restoration remain untested. Recovery of the original 15-turn conversation requires an authorized original or backup. The [AI Rep portability addendum](recovery/AI_Rep_Portability.md) describes future community custody and handoff tests.
 
+### Reconstructing n8n
+
+The [n8n cold-restart guide and workflow diagrams](n8n/README.md) accompany the dated Backstage ZIP. The November 26 addendum includes all three manual Casting Call workflows, with their prompts, code and connections. It also lists the private bindings an operator needs, provides a clean-import drill for n8n 2.49.7 and defines a fictional acceptance test for each workflow.
+
 ## Current demonstrations
 
 ### Casting Call: conversational authorship
@@ -86,7 +90,7 @@ Planned, not connected end-to-end
         -> purpose-scoped live retrieval -> AI Rep -> correction / withdrawal
 ```
 
-The two n8n demo workflows for Dote drafting and bounded Rep tasks are **saved but inactive**. They have been tested with synthetic input; they do not yet process all live Casting Call sessions. n8n is kept out of the low-latency voice loop.
+The three saved n8n workflows are **manual and inactive**. Two demonstrate Dote drafting and a bounded Rep task using synthetic input. The third is the Backstage queue worker and still needs a database integration test. The live voice loop runs independently. [Workflow diagrams, imports and restore checks](n8n/README.md)
 
 ## Repository guide
 

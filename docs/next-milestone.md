@@ -13,4 +13,4 @@ Acceptance checks:
 9. Human review can inspect and edit stored notes.
 10. Tests use only fictional and deliberately non-sensitive material.
 
-Database and one fictional fixture are complete. Webhook, extraction, and review UI are not yet deployed.
+The database schema and one fictional fixture are complete. The [post-call handoff](postcall-handoff.md) records verified signed webhook delivery and a separate authorized fictional import. The [n8n recovery guide](../n8n/README.md) preserves the manual extraction worker and its test criteria. End-to-end extraction into Backstage and the participant review UI remain open.

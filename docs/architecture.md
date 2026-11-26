@@ -8,10 +8,11 @@ n8n is **not** in the low-latency live voice loop. The prompt is currently confi
 ## Working database
 Supabase project `gameshow-backstage-dev` holds `backstage_conversations`, `backstage_turns`, `backstage_notes`, and `backstage_dote_drafts`. Tables are private, RLS-enabled, and have no client-access policies. A fictional three-turn test demonstrates nullable incomplete Dote fields.
 
-## Planned post-conversation path
-ElevenLabs post-call webhook -> independently verified signature and replay protection -> n8n ingest -> original transcript and turns in Supabase -> optional Qwen extraction when GPU available -> candidate notes and incomplete unapproved drafts -> administrator review.
+## Post-call intake and manual extraction
 
-This post-call workflow is **not deployed**. No email handoff, participant accounts, approval UI, persistence to AI Rep, or youth access is enabled.
+The ElevenLabs post-call webhook sends signed events directly to a Supabase Edge Function. The receiver checks the signature, expected agent, completion and explicit demo opt-in before accepting an eligible transcript for storage. The recorded tests verified signed delivery and separately verified one authorized fictional manual import. See the [post-call evidence](postcall-handoff.md).
+
+n8n holds three independent manual workflows: an approved-source Rep task, a Dote-drafting preview and a Backstage queue worker. The worker is the only one with database writes. Its end-to-end database test is pending. The [workflow diagrams and cold-restart guide](../n8n/README.md) show the actual gates, dependencies and outputs of each.
 
 ## Replaceable inference hardware
 
