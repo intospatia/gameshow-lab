@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gameshow.app/schemas/backstage-extraction.v0.1.schema.json",
+  "title": "Backstage unapproved extraction v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "status",
+    "notes",
+    "fields",
+    "open_questions",
+    "proposed_additions"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "status": {
+      "const": "unapproved"
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "body",
+          "source_turn_indices",
+          "suggested_field"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "evidence",
+              "observation",
+              "possible_interpretation",
+              "open_question",
+              "potential_addition",
+              "process_note"
+            ]
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_turn_indices": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "uniqueItems": true
+          },
+          "suggested_field": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "Do",
+              "Observe",
+              "Tell",
+              "Explore",
+              "Show",
+              null
+            ]
+          }
+        }
+      }
+    },
+    "fields": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "Do",
+        "Observe",
+        "Tell",
+        "Explore",
+        "Show"
+      ],
+      "properties": {
+        "Do": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "Observe": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "Tell": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "Explore": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "Show": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "question",
+          "source_turn_indices"
+        ],
+        "properties": {
+          "question": {
+            "type": "string"
+          },
+          "source_turn_indices": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    "proposed_additions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "idea",
+          "source_turn_indices"
+        ],
+        "properties": {
+          "idea": {
+            "type": "string"
+          },
+          "source_turn_indices": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

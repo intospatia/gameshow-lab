@@ -1,0 +1,27 @@
+{
+  "name": "casting-call-on-demand",
+  "templateId": "luamj6h7tf",
+  "cloud": "SECURE",
+  "gpu": {
+    "id": "NVIDIA GeForce RTX 4090",
+    "count": 1,
+    "minCudaVersion": "12.8"
+  },
+  "dataCenterIds": [
+    "EU-RO-1"
+  ],
+  "mounts": {
+    "network": [
+      {
+        "path": "/workspace",
+        "volumeId": "rm9hutpbm3"
+      }
+    ]
+  },
+  "env": {
+    "CASTING_CALL_MODEL": "qwen3.5:9b",
+    "CASTING_CALL_API_TOKEN": ""
+  },
+  "startJupyter": false,
+  "startSsh": false
+}

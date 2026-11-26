@@ -1,0 +1,278 @@
+[
+  {
+    "repo": "dotes",
+    "path": "data/dotes.json",
+    "commit": "7b48e40bd3a448ebc28d5be0758d8499e17ab0f5",
+    "blob": "30e22a8bad92ff067d634ee272f4308f812a95fe"
+  },
+  {
+    "repo": "dotes",
+    "path": "LICENSE",
+    "commit": "7b48e40bd3a448ebc28d5be0758d8499e17ab0f5",
+    "blob": "13ca539f377dc705af32b8d2ce89262298ea2f06"
+  },
+  {
+    "repo": "dotes",
+    "path": "README.md",
+    "commit": "7b48e40bd3a448ebc28d5be0758d8499e17ab0f5",
+    "blob": "fe7e04f2bb9b1c2ed3b6af5e6d716483b0734855"
+  },
+  {
+    "repo": "gameshow-lab",
+    "path": "agents/casting-call-conversation-first-v2-2026-11-16.md",
+    "commit": "1fcbe3099aec663561bb4a8cf2d73ce55c77a6fb",
+    "blob": "e4c4d21884612ac0e2335e962a8b10f6565c1e35"
+  },
+  {
+    "repo": "gameshow-lab",
+    "path": "agents/casting-call-pre-conversational-design-baseline-2026-11-16.md",
+    "commit": "1fcbe3099aec663561bb4a8cf2d73ce55c77a6fb",
+    "blob": "6b1d06a314c5c0d8ff7a6ad3fa559c2d12b1a103"
+  },
+  {
+    "repo": "gameshow-lab",
+    "path": "agents/cyrus-rep-public-only-2026-11-16.md",
+    "commit": "1fcbe3099aec663561bb4a8cf2d73ce55c77a6fb",
+    "blob": "77bfb6103c09cd38339dcabf715751ac1242cf20"
+  },
+  {
+    "repo": "gameshow-lab",
+    "path": "agents/jessi-rep-public-only-2026-11-16.md",
+    "commit": "1fcbe3099aec663561bb4a8cf2d73ce55c77a6fb",
+    "blob": "dc3a9df115ce62423677b6837ab77502f0afb002"
+  },
+  {
+    "repo": "gameshow-lab",
+    "path": "CHANGELOG.md",
+    "commit": "1fcbe3099aec663561bb4a8cf2d73ce55c77a6fb",
+    "blob": "f2a3eadb15256d5ece2bd5cf272df818669e584e"
+  },
+  {
+    "repo": "gameshow-lab",
+    "path": "demos/ai-reps/cyrus.md",
+    "commit": "1fcbe3099aec663561bb4a8cf2d73ce55c77a6fb",
+    "blob": "49f51252df6a464c3543776c946e9f445998f4f2"
+  },
+  {
+    "repo": "gameshow-lab",
+    "path": "demos/ai-reps/jessi.md",
+    "commit": "1fcbe3099aec663561bb4a8cf2d73ce55c77a6fb",
+    "blob": "b0f7bc7c37e14719b865376fe448d0685ff1cd7f"
+  },
+  {
+    "repo": "gameshow-lab",
+    "path": "demos/ai-reps/melu.md",
+    "commit": "1fcbe3099aec663561bb4a8cf2d73ce55c77a6fb",
+    "blob": "3a32017e32f5aca5467fe9478d76998b3d6550ff"
+  },
+  {
+    "repo": "gameshow-lab",
+    "path": "demos/ai-reps/permissions.md",
+    "commit": "1fcbe3099aec663561bb4a8cf2d73ce55c77a6fb",
+    "blob": "7e39bdbc4efaade1d94d608f71ca44a6ad74ca7d"
+  },
+  {
+    "repo": "gameshow-lab",
+    "path": "demos/ai-reps/README.md",
+    "commit": "1fcbe3099aec663561bb4a8cf2d73ce55c77a6fb",
+    "blob": "563de1891b4bee2459f75ece7b50b1534ef9a8d4"
+  },
+  {
+    "repo": "gameshow-lab",
+    "path": "demos/README.md",
+    "commit": "1fcbe3099aec663561bb4a8cf2d73ce55c77a6fb",
+    "blob": "38a88a355f410480dc482894250a4fc6d2c7d6b4"
+  },
+  {
+    "repo": "gameshow-lab",
+    "path": "docs/architecture.md",
+    "commit": "1fcbe3099aec663561bb4a8cf2d73ce55c77a6fb",
+    "blob": "80756ab00bc130a9aa40f2b90bd9a849c44a4d29"
+  },
+  {
+    "repo": "gameshow-lab",
+    "path": "docs/build-record-2026-11-15.md",
+    "commit": "1fcbe3099aec663561bb4a8cf2d73ce55c77a6fb",
+    "blob": "b757172ee9301068bb7717c204d333b282cdac2a"
+  },
+  {
+    "repo": "gameshow-lab",
+    "path": "docs/decisions/0001-backstage-storage.md",
+    "commit": "1fcbe3099aec663561bb4a8cf2d73ce55c77a6fb",
+    "blob": "fbace4d94c090765e9a16044d1c652a9eedfe2b3"
+  },
+  {
+    "repo": "gameshow-lab",
+    "path": "docs/decisions/0002-replaceable-on-demand-gpu-compute.md",
+    "commit": "1fcbe3099aec663561bb4a8cf2d73ce55c77a6fb",
+    "blob": "2fae5485c5e572ad10cd4e655ba27e44298ada2d"
+  },
+  {
+    "repo": "gameshow-lab",
+    "path": "docs/melu-ai-rep-demo.md",
+    "commit": "1fcbe3099aec663561bb4a8cf2d73ce55c77a6fb",
+    "blob": "def6af2c863450f81fc34d570686de0ef87807ef"
+  },
+  {
+    "repo": "gameshow-lab",
+    "path": "docs/next-milestone.md",
+    "commit": "1fcbe3099aec663561bb4a8cf2d73ce55c77a6fb",
+    "blob": "cf1daa47733f42b601469fb688e429addce2bde8"
+  },
+  {
+    "repo": "gameshow-lab",
+    "path": "docs/postcall-handoff.md",
+    "commit": "1fcbe3099aec663561bb4a8cf2d73ce55c77a6fb",
+    "blob": "0fa9bafd582ab610995a778f38ddcc345d2dc130"
+  },
+  {
+    "repo": "gameshow-lab",
+    "path": "docs/security-and-privacy.md",
+    "commit": "1fcbe3099aec663561bb4a8cf2d73ce55c77a6fb",
+    "blob": "092cabbde3f816411e49c40198f44aa226a13746"
+  },
+  {
+    "repo": "gameshow-lab",
+    "path": "docs/supabase-setup.md",
+    "commit": "1fcbe3099aec663561bb4a8cf2d73ce55c77a6fb",
+    "blob": "3c839eee830227c6402275b44527a6d8bf1927c1"
+  },
+  {
+    "repo": "gameshow-lab",
+    "path": "fixtures/expected-backstage-output.json",
+    "commit": "1fcbe3099aec663561bb4a8cf2d73ce55c77a6fb",
+    "blob": "03bf47e0c076f87a6e7c27e31efd8d7ba6fd59f4"
+  },
+  {
+    "repo": "gameshow-lab",
+    "path": "fixtures/synthetic-game-conversation.json",
+    "commit": "1fcbe3099aec663561bb4a8cf2d73ce55c77a6fb",
+    "blob": "afa27839c5579c7f0d90f572d290edb491a51bf8"
+  },
+  {
+    "repo": "gameshow-lab",
+    "path": "n8n/casting-call-03-backstage-queue-draft.json",
+    "commit": "1fcbe3099aec663561bb4a8cf2d73ce55c77a6fb",
+    "blob": "f4f3cdd67df70fe915cc1f5687584b4dbe20ee22"
+  },
+  {
+    "repo": "gameshow-lab",
+    "path": "n8n/README.md",
+    "commit": "1fcbe3099aec663561bb4a8cf2d73ce55c77a6fb",
+    "blob": "bbd3d950e8b756d1514fd6c5195f01a56b5bfaf3"
+  },
+  {
+    "repo": "gameshow-lab",
+    "path": "prompts/backstage-extraction-v0.1.md",
+    "commit": "1fcbe3099aec663561bb4a8cf2d73ce55c77a6fb",
+    "blob": "08b30ce8f6566b7b875b0fb1752a8d96d2dcd6d3"
+  },
+  {
+    "repo": "gameshow-lab",
+    "path": "prompts/casting-agent-v1.md",
+    "commit": "1fcbe3099aec663561bb4a8cf2d73ce55c77a6fb",
+    "blob": "bfe2ecce2e0c24984d081095723f50e39874abbe"
+  },
+  {
+    "repo": "gameshow-lab",
+    "path": "README.md",
+    "commit": "1fcbe3099aec663561bb4a8cf2d73ce55c77a6fb",
+    "blob": "538a00ac8d58af9496af43d8b749d8e5ad8fefcf"
+  },
+  {
+    "repo": "gameshow-lab",
+    "path": "runpod/README.md",
+    "commit": "1fcbe3099aec663561bb4a8cf2d73ce55c77a6fb",
+    "blob": "8f457719b443d76e9f196c32d034a838aad7e683"
+  },
+  {
+    "repo": "gameshow-lab",
+    "path": "runpod/templates/v1/casting_call_gateway.py",
+    "commit": "1fcbe3099aec663561bb4a8cf2d73ce55c77a6fb",
+    "blob": "6c35d53a1f3c7fbecb17429964cb6e15a7eb810f"
+  },
+  {
+    "repo": "gameshow-lab",
+    "path": "runpod/templates/v1/install-runtime.sh",
+    "commit": "1fcbe3099aec663561bb4a8cf2d73ce55c77a6fb",
+    "blob": "8720c18117b21821bfb4340c42498a9a441177c7"
+  },
+  {
+    "repo": "gameshow-lab",
+    "path": "runpod/templates/v1/launch.example.json",
+    "commit": "1fcbe3099aec663561bb4a8cf2d73ce55c77a6fb",
+    "blob": "a6cb15ff8f39a14034519614eb5f69185373e2b0"
+  },
+  {
+    "repo": "gameshow-lab",
+    "path": "runpod/templates/v1/README.md",
+    "commit": "1fcbe3099aec663561bb4a8cf2d73ce55c77a6fb",
+    "blob": "63f590733c97fb10c7945152ae1a93c7fa68547b"
+  },
+  {
+    "repo": "gameshow-lab",
+    "path": "runpod/templates/v1/requirements.txt",
+    "commit": "1fcbe3099aec663561bb4a8cf2d73ce55c77a6fb",
+    "blob": "eb14e1009722ffe77078a5ab7317e954fc1a5efa"
+  },
+  {
+    "repo": "gameshow-lab",
+    "path": "runpod/templates/v1/SHA256SUMS",
+    "commit": "1fcbe3099aec663561bb4a8cf2d73ce55c77a6fb",
+    "blob": "18a19e5154f955d8ae2fe0f8d2fd890c36573131"
+  },
+  {
+    "repo": "gameshow-lab",
+    "path": "runpod/templates/v1/start.py",
+    "commit": "1fcbe3099aec663561bb4a8cf2d73ce55c77a6fb",
+    "blob": "709754125ff70cc3bf8161ffd3a4ef6228b938fa"
+  },
+  {
+    "repo": "gameshow-lab",
+    "path": "runpod/templates/v1/template.json",
+    "commit": "1fcbe3099aec663561bb4a8cf2d73ce55c77a6fb",
+    "blob": "a3261d2e3430ec336f6ae8c255ce442281110e5c"
+  },
+  {
+    "repo": "gameshow-lab",
+    "path": "runpod/templates/v1/verification.json",
+    "commit": "1fcbe3099aec663561bb4a8cf2d73ce55c77a6fb",
+    "blob": "eb7ca6fbcb36a5b44ce155af86828f8697ef24c5"
+  },
+  {
+    "repo": "gameshow-lab",
+    "path": "runpod/templates/v1/verify.py",
+    "commit": "1fcbe3099aec663561bb4a8cf2d73ce55c77a6fb",
+    "blob": "0a2a4e01b2ecab8f554ab152665024f397ba2e35"
+  },
+  {
+    "repo": "gameshow-lab",
+    "path": "schemas/backstage-extraction.v0.1.schema.json",
+    "commit": "1fcbe3099aec663561bb4a8cf2d73ce55c77a6fb",
+    "blob": "68c2a6fd375152d864765dfd52049efe5feb107c"
+  },
+  {
+    "repo": "gameshow-lab",
+    "path": "supabase/functions/casting-call-postcall-intake/index.ts",
+    "commit": "1fcbe3099aec663561bb4a8cf2d73ce55c77a6fb",
+    "blob": "1e18d1b83ee88df49275dfebf81469b1bc8afc9f"
+  },
+  {
+    "repo": "gameshow-lab",
+    "path": "supabase/migrations/20261116191302_create_backstage_v01.sql",
+    "commit": "1fcbe3099aec663561bb4a8cf2d73ce55c77a6fb",
+    "blob": "f0320535cfa51da7b6005291ba8ad8e4306f8450"
+  },
+  {
+    "repo": "gameshow-lab",
+    "path": "supabase/README.md",
+    "commit": "1fcbe3099aec663561bb4a8cf2d73ce55c77a6fb",
+    "blob": "6c7c5cd33e9816740114504690a204d75aaa4d64"
+  },
+  {
+    "repo": "gameshow-lab",
+    "path": "supabase/schema/demo_persona_dotes_v01.sql",
+    "commit": "1fcbe3099aec663561bb4a8cf2d73ce55c77a6fb",
+    "blob": "3589a0a007d5ba505435c81d7390d0f41f6577db"
+  }
+]
