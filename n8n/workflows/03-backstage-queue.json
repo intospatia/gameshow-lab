@@ -1,0 +1,375 @@
+{
+  "name": "Casting Call 03 | Backstage queue (manual)",
+  "active": false,
+  "description": "Inactive prototype: queued demo transcript to source-linked Qwen notes and unapproved Dote draft. Supabase credential needed before execution.",
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "nodes": [
+    {
+      "id": "d9ac9da8-d520-462f-8b63-a8a35dec9992",
+      "name": "Manual run - no automatic ingestion",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "7cb27eb7-293c-44d4-83c0-095fd77e2946",
+      "name": "Get queued demo conversations",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        224,
+        0
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "getAll",
+        "authentication": "secretKey",
+        "tableId": "backstage_conversations",
+        "limit": 5,
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "processing_status",
+              "condition": "eq",
+              "keyValue": "queued"
+            },
+            {
+              "keyName": "demo_only",
+              "condition": "eq",
+              "keyValue": "true"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "e52dc267-0ed9-416e-b86d-e361188d00f1",
+      "name": "Prepare Qwen prompt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const rows=$input.all().map(x=>x.json);\nreturn rows.filter(r=>r.demo_only===true && r.processing_status==='queued' && Array.isArray(r.original_transcript)).map(r=>({json:{conversation_id:r.id,request:{model:'qwen3.5:9b',stream:false,options:{temperature:0.2,num_predict:1200},messages:[{role:'system',content:'Create a careful unapproved Dote skeleton using the five fields Do, Observe, Tell, Explore, Show. Output ONLY valid JSON with keys fields (object of five string-or-null values), notes (array of kind, suggested_field, body, source_turn_indices), open_questions (array), proposed_additions (array). Notes must cite transcript turn indices. Keep unknown fields null. No invented facts, consent or evidence.'},{role:'user',content:'Transcript (indexed turns):\\n'+r.original_transcript.map((t,i)=>i+' ['+(t.role||'other')+'] '+(t.message||'')).join('\\n').slice(0,14000)}]}}}));"
+      }
+    },
+    {
+      "id": "ba9696a9-444d-4255-974c-db29025ac885",
+      "name": "Extract with Qwen on Runpod",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        672,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://gateway.invalid/v1/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpTemplatedCustomAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.request }}",
+        "options": {
+          "timeout": 120000
+        }
+      }
+    },
+    {
+      "id": "3a8de137-257f-40db-b757-6ffc62876bdf",
+      "name": "Validate incomplete Dote",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        896,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const origin=$('Prepare Qwen prompt').all();const responses=$input.all();const out=[];\nfor(let i=0;i<responses.length;i++){\nconst m=responses[i].json?.choices?.[0]?.message?.content;if(typeof m!=='string')throw Error('No model message');\nlet t=m.trim().replace(/^```(?:json)?\\s*/,'').replace(/\\s*```$/,'');let obj;try{obj=JSON.parse(t)}catch{throw Error('Invalid model JSON')};\nif(!obj||!obj.fields||!Array.isArray(obj.notes))throw Error('Invalid extraction');\nconst f={};for(const k of ['Do','Observe','Tell','Explore','Show'])f[k]=typeof obj.fields[k]==='string'&&obj.fields[k].trim()?obj.fields[k].trim():null;\nconst kinds=['evidence','observation','possible_interpretation','open_question','potential_addition','process_note'];const fields=['Do','Observe','Tell','Explore','Show'];\nconst notes=obj.notes.filter(n=>kinds.includes(n?.kind)&&typeof n.body==='string'&&n.body.trim()&&Array.isArray(n.source_turn_indices)).map(n=>({conversation_id:origin[i].json.conversation_id,kind:n.kind,body:n.body,suggested_field:fields.includes(n.suggested_field)?n.suggested_field:null,source_turn_indices:n.source_turn_indices.filter(x=>Number.isInteger(x)&&x>=0),created_by:'model',review_status:'candidate'}));\nif(!notes.length)throw Error('No source-backed notes');out.push({json:{conversation_id:origin[i].json.conversation_id,version:1,status:'unapproved',fields:f,open_questions:Array.isArray(obj.open_questions)?obj.open_questions:[],proposed_additions:Array.isArray(obj.proposed_additions)?obj.proposed_additions:[],notes}});}\nreturn out;"
+      }
+    },
+    {
+      "id": "3bc3fdcd-645b-4b94-b05f-cd0358c7017d",
+      "name": "Save unapproved draft",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        0
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "create",
+        "authentication": "secretKey",
+        "tableId": "backstage_dote_drafts",
+        "dataToSend": "defineBelow",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "conversation_id",
+              "fieldValue": "={{ $json.conversation_id }}"
+            },
+            {
+              "fieldId": "version",
+              "fieldValue": "={{ $json.version }}"
+            },
+            {
+              "fieldId": "status",
+              "fieldValue": "unapproved"
+            },
+            {
+              "fieldId": "fields",
+              "fieldValue": "={{ JSON.stringify($json.fields) }}"
+            },
+            {
+              "fieldId": "open_questions",
+              "fieldValue": "={{ JSON.stringify($json.open_questions) }}"
+            },
+            {
+              "fieldId": "proposed_additions",
+              "fieldValue": "={{ JSON.stringify($json.proposed_additions) }}"
+            },
+            {
+              "fieldId": "created_by",
+              "fieldValue": "model"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "c311af89-954d-4738-b13b-029ce6abee53",
+      "name": "Expand source-linked notes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1344,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const rows=$('Validate incomplete Dote').all();const out=[];for(const r of rows)for(const n of r.json.notes||[])out.push({json:n});return out;"
+      }
+    },
+    {
+      "id": "9ad336ae-9cf1-4d76-be25-431d0c6c200d",
+      "name": "Save candidate notes",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1568,
+        0
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "create",
+        "authentication": "secretKey",
+        "tableId": "backstage_notes",
+        "dataToSend": "defineBelow",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "conversation_id",
+              "fieldValue": "={{ $json.conversation_id }}"
+            },
+            {
+              "fieldId": "kind",
+              "fieldValue": "={{ $json.kind }}"
+            },
+            {
+              "fieldId": "suggested_field",
+              "fieldValue": "={{ $json.suggested_field }}"
+            },
+            {
+              "fieldId": "body",
+              "fieldValue": "={{ $json.body }}"
+            },
+            {
+              "fieldId": "source_turn_indices",
+              "fieldValue": "={{ JSON.stringify($json.source_turn_indices) }}"
+            },
+            {
+              "fieldId": "created_by",
+              "fieldValue": "model"
+            },
+            {
+              "fieldId": "review_status",
+              "fieldValue": "candidate"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "a72da125-0429-455e-856c-b30cd2f93db8",
+      "name": "Mark conversation ready for review",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1320,
+        300
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "authentication": "secretKey",
+        "tableId": "backstage_conversations",
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $json.conversation_id }}"
+            },
+            {
+              "keyName": "processing_status",
+              "condition": "eq",
+              "keyValue": "queued"
+            }
+          ]
+        },
+        "dataToSend": "defineBelow",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "processing_status",
+              "fieldValue": "review_needed"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Manual run - no automatic ingestion": {
+      "main": [
+        [
+          {
+            "node": "Get queued demo conversations",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get queued demo conversations": {
+      "main": [
+        [
+          {
+            "node": "Prepare Qwen prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Qwen prompt": {
+      "main": [
+        [
+          {
+            "node": "Extract with Qwen on Runpod",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract with Qwen on Runpod": {
+      "main": [
+        [
+          {
+            "node": "Validate incomplete Dote",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate incomplete Dote": {
+      "main": [
+        [
+          {
+            "node": "Save unapproved draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save unapproved draft": {
+      "main": [
+        [
+          {
+            "node": "Expand source-linked notes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Expand source-linked notes": {
+      "main": [
+        [
+          {
+            "node": "Save candidate notes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save candidate notes": {
+      "main": [
+        [
+          {
+            "node": "Mark conversation ready for review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [
+    {
+      "id": "0c03f866-5053-4d74-8803-e27f08cfca7a",
+      "name": "Read and prepare",
+      "description": "Load only queued demo material and prepare a bounded source-grounded prompt.",
+      "nodeIds": [
+        "7cb27eb7-293c-44d4-83c0-095fd77e2946",
+        "e52dc267-0ed9-416e-b86d-e361188d00f1"
+      ]
+    },
+    {
+      "id": "dab3c03c-e9fb-4129-baa0-c5469ca62395",
+      "name": "Review and store",
+      "description": "Verify grounded extraction, save unapproved notes and drafts, and mark the conversation for review.",
+      "nodeIds": [
+        "3a8de137-257f-40db-b757-6ffc62876bdf",
+        "3bc3fdcd-645b-4b94-b05f-cd0358c7017d",
+        "c311af89-954d-4738-b13b-029ce6abee53",
+        "9ad336ae-9cf1-4d76-be25-431d0c6c200d",
+        "a72da125-0429-455e-856c-b30cd2f93db8"
+      ]
+    }
+  ]
+}

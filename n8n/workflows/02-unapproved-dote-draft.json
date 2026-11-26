@@ -1,0 +1,177 @@
+{
+  "name": "Casting Call 02 | Dote drafting (synthetic and unapproved)",
+  "active": false,
+  "description": "Inactive manual draft with fictional transcript. Five-part Dote preview is NEVER approved, saved, or sent to the Rep.",
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "nodes": [
+    {
+      "id": "14b2e439-6d6f-477f-bfbd-0d767e0e51b1",
+      "name": "Manual fictional conversation",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        200,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "79215e94-1618-41cc-9966-bbee6d665cb8",
+      "name": "Fictional conversation",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        460,
+        300
+      ],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "t1",
+              "name": "transcript",
+              "type": "string",
+              "value": "Participant: I helped make a cooperative game level yesterday with Ana and Luis. I designed most of the level layout. Ana designed the scoring system. Luis tested the level and found some problems. We had argued about extra powers, but when we played we realized people waited too long between turns. That issue isn't fixed yet. Next time I'd like to try a version where everybody can do something at once, though I'm not sure it'll solve it. I have no photo or artifact to attach yet."
+            },
+            {
+              "id": "c1",
+              "name": "draftRequested",
+              "type": "boolean",
+              "value": true
+            },
+            {
+              "id": "s1",
+              "name": "synthetic",
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "49c1cfe9-dfed-4e1d-b3ae-dfb4b0c075b2",
+      "name": "Limit draft request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        730,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const r=$input.first().json;if(r.synthetic!==true||r.draftRequested!==true||typeof r.transcript!=='string'||r.transcript.length<30||r.transcript.length>10000){throw new Error('Drafting requires an explicitly requested synthetic transcript for this test.');}const request={model:'qwen3.5:9b',stream:false,temperature:0,max_tokens:650,reasoning_effort:'none',messages:[{role:'system',content:'You help a person optionally draft a Dote. Based only on the supplied transcript, return one JSON object with string keys Do, Observe, Tell, Explore, Show. Do: what happened or was experienced. Observe: what went well, what did not, and what was learned. Tell: the story to tell someone else. Explore: possible next options and implications, preserving uncertainty. Show: evidence or artifacts; say none attached if none. Do not invent details, dates, achievements, motives, or third-party quotes. Keep the participant voice. This output is ALWAYS an unapproved draft, not Rep memory. Return JSON only with exactly these five keys.'},{role:'user',content:r.transcript}]};return [{json:{request,synthetic:true,authorApproval:false,storageAction:'none'}}];"
+      }
+    },
+    {
+      "id": "bba0f207-9ae5-452e-86c4-e6b7e83b45df",
+      "name": "Qwen drafts five parts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1000,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://gateway.invalid/v1/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpTemplatedCustomAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "options": {
+          "timeout": 120000
+        },
+        "jsonBody": "={{ $json.request }}"
+      }
+    },
+    {
+      "id": "fcdb8984-46d9-4d99-a7e8-67e606bfade6",
+      "name": "Unapproved Dote preview",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1270,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const raw=$input.first().json?.choices?.[0]?.message?.content;if(typeof raw!=='string'||!raw.trim())throw new Error('Missing draft model output');let text=raw.trim();if(text.startsWith('␀'))throw new Error('Invalid text');if(text.startsWith('```'))text=text.replace(/^```(?:json)?\\s*/i,'').replace(/\\s*```$/,'');let record;try{record=JSON.parse(text);}catch(e){throw new Error('Draft is not valid JSON; no record approved or saved.');}const keys=['Do','Observe','Tell','Explore','Show'];if(!record||Array.isArray(record)||typeof record!=='object'||keys.some(k=>typeof record[k]!=='string'||!record[k].trim()))throw new Error('Malformed five-part draft');const clean={};for(const k of keys)clean[k]=record[k];return [{json:{status:'unapproved_draft',synthetic:true,approved:false,saveAllowed:false,representativeUseAllowed:false,fields:clean,notice:'Review and explicitly approve before using as AI Rep memory. No storage action occurred.'}}];"
+      }
+    }
+  ],
+  "connections": {
+    "Manual fictional conversation": {
+      "main": [
+        [
+          {
+            "node": "Fictional conversation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fictional conversation": {
+      "main": [
+        [
+          {
+            "node": "Limit draft request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit draft request": {
+      "main": [
+        [
+          {
+            "node": "Qwen drafts five parts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Qwen drafts five parts": {
+      "main": [
+        [
+          {
+            "node": "Unapproved Dote preview",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [
+    {
+      "id": "145f0948-1e15-45d8-907e-785032e2a892",
+      "name": "Fictional draft request",
+      "description": "A manual, synthetic transcript only. Drafting must be explicitly requested.",
+      "nodeIds": [
+        "79215e94-1618-41cc-9966-bbee6d665cb8",
+        "49c1cfe9-dfed-4e1d-b3ae-dfb4b0c075b2"
+      ]
+    },
+    {
+      "id": "910958b5-1435-4577-8d3e-2d97154cbca3",
+      "name": "Unapproved preview",
+      "description": "Calls Runpod Qwen, validates five Dote elements and returns a preview. No saving, approval, sharing, or Rep action.",
+      "nodeIds": [
+        "bba0f207-9ae5-452e-86c4-e6b7e83b45df",
+        "fcdb8984-46d9-4d99-a7e8-67e606bfade6"
+      ]
+    }
+  ]
+}

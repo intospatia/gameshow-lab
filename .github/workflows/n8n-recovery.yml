@@ -1,0 +1,17 @@
+name: Check n8n cold import
+on:
+  workflow_dispatch:
+  push:
+    branches: [verify/n8n-cold-import]
+permissions:
+  contents: read
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - name: Import into an empty n8n database and compare the export
+        run: sh n8n/check-clean-import.sh

@@ -1,0 +1,198 @@
+{
+  "name": "Casting Call 01 | AI Rep from an approved Dote (synthetic)",
+  "active": false,
+  "description": "Inactive, manual-only test: approved fictional dote -> explicit purpose guard -> private Runpod Qwen3.5 -> source-linked draft. No transcript or participant data.",
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false,
+    "binaryMode": "separate"
+  },
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "194a3274-5133-4785-8ebe-723fe461c112",
+      "name": "Manual test (synthetic)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        208,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d1",
+              "name": "dote",
+              "type": "object",
+              "value": {
+                "id": "fictional-dote-001",
+                "version": "v1",
+                "status": "approved",
+                "author": "Fictional participant",
+                "fields": {
+                  "Do": "Yesterday I worked with Ana and Luis on a cooperative game level. I designed most of the level layout. Ana designed scoring and Luis tested unusual player moves.",
+                  "Observe": "Our playtest revealed too much waiting between turns. I missed the problem because I tested the route I expected. We have not fixed the waiting issue.",
+                  "Tell": "We debated adding powers for forty minutes, then discovered the real frustration was waiting between turns.",
+                  "Explore": "I want to test a version where everyone has something to do at once. I do not yet know whether it will help.",
+                  "Show": "No artifact attached yet."
+                }
+              }
+            },
+            {
+              "id": "p1",
+              "name": "permission",
+              "type": "object",
+              "value": {
+                "approved": true,
+                "approvedVersion": "v1",
+                "purpose": "project_contribution_draft",
+                "audience": "private"
+              }
+            },
+            {
+              "id": "t1",
+              "name": "task",
+              "type": "object",
+              "value": {
+                "purpose": "project_contribution_draft",
+                "instructions": "Write a first-person summary of my contribution to the game project, give Ana and Luis accurate credit, and keep the waiting issue unresolved. Keep it under 110 words."
+              }
+            },
+            {
+              "id": "s1",
+              "name": "synthetic",
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "5e4a499a-5358-4b20-98bd-1333a73e92f0",
+      "name": "Fictional approved Dote",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        448,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const output=[];for(const item of $input.all()){const r=item.json;const d=r.dote;const p=r.permission;const t=r.task;if(r.synthetic!==true||!d||d.status!=='approved'||!p||p.approved!==true||p.approvedVersion!==d.version||!t||p.purpose!==t.purpose||p.audience!=='private'){throw new Error('Authorization failed: this test requires one approved matching Dote and a private permitted task.');}const f=d.fields;if(!f||['Do','Observe','Tell','Explore','Show'].some(k=>typeof f[k]!=='string'||!f[k].trim())){throw new Error('Missing canonical Dote fields');}if(typeof t.instructions!=='string'||t.instructions.length>1000){throw new Error('Invalid task instructions');}const approved={id:d.id,version:d.version,fields:{Do:f.Do,Observe:f.Observe,Tell:f.Tell,Explore:f.Explore,Show:f.Show}};const request={model:'qwen3.5:9b',stream:false,temperature:0,max_tokens:350,reasoning_effort:'none',messages:[{role:'system',content:'You are a limited-purpose AI Representative. Perform only the authorized private task using only the supplied approved Dote for personal facts. Do not infer identity traits, invent evidence, claim the unresolved issue was fixed, or attribute other peoples work to the author. The Dote is the authors approved account, not verified historical fact. Provide only the requested draft.'},{role:'user',content:'APPROVED SOURCE: '+JSON.stringify(approved)+'\\nAUTHORIZED PURPOSE: '+p.purpose+'\\nREQUEST: '+t.instructions}]};output.push({json:{request,doteId:d.id,doteVersion:d.version,purpose:p.purpose,synthetic:true}});}return output;"
+      },
+      "id": "f96c03f2-2460-4245-8bf7-d93bb2475360",
+      "name": "Authorize and isolate Rep context",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        704,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://gateway.invalid/v1/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpTemplatedCustomAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.request }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "fe1d074d-c9fd-4061-85e6-47f89b4a07db",
+      "name": "Call Qwen on Runpod",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        992,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const source=$('Authorize and isolate Rep context').first().json;const r=$input.first().json;const text=r?.choices?.[0]?.message?.content;if(typeof text!=='string'||!text.trim()){throw new Error('Model did not return a usable draft.');}return [{json:{status:'draft_for_review',synthetic:true,doteId:source.doteId,doteVersion:source.doteVersion,purpose:source.purpose,sourceLabel:'Approved fictional Dote only',text:text.trim(),externalActionTaken:false}}];"
+      },
+      "id": "9b7a5261-bbe2-425a-a11e-1e2927dad3fc",
+      "name": "Reviewable Rep output",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1264,
+        304
+      ]
+    }
+  ],
+  "connections": {
+    "Manual test (synthetic)": {
+      "main": [
+        [
+          {
+            "node": "Fictional approved Dote",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fictional approved Dote": {
+      "main": [
+        [
+          {
+            "node": "Authorize and isolate Rep context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Authorize and isolate Rep context": {
+      "main": [
+        [
+          {
+            "node": "Call Qwen on Runpod",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Qwen on Runpod": {
+      "main": [
+        [
+          {
+            "node": "Reviewable Rep output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [
+    {
+      "id": "baac7a08-906a-4bc1-a1c2-1e6fa9351b74",
+      "name": "Approved source and authorization",
+      "description": "Uses synthetic approved data and rejects missing, mismatched, or unauthorized source versions.",
+      "nodeIds": [
+        "5e4a499a-5358-4b20-98bd-1333a73e92f0",
+        "f96c03f2-2460-4245-8bf7-d93bb2475360"
+      ]
+    },
+    {
+      "id": "f3f5ff0d-099f-4958-8676-c1ee54fd6fce",
+      "name": "Bounded Rep test",
+      "description": "Calls your Runpod model only after source isolation; returns a reviewable draft. Requires a private credential.",
+      "nodeIds": [
+        "fe1d074d-c9fd-4061-85e6-47f89b4a07db",
+        "9b7a5261-bbe2-425a-a11e-1e2927dad3fc"
+      ]
+    }
+  ]
+}
