@@ -6,13 +6,17 @@ This is Gameshow's **private development laboratory**, not the public Gameshow p
 
 Gameshow is a playful app and game-based competition to build the AI that represents you. The Lab explores how that becomes possible while preserving authorship, consent, provenance, and portability.
 
+## Operator recovery guide
+
+Start with the [restoration and porting checklist](operations/README.md) for the whole Lab and the private handbook reference.
+
 ## Reconstructing Backstage
 
 The November 25, 2026 recovery kit can reconstruct the fictional Backstage development baseline while the Supabase project is paused. Start with the [executive note](recovery/EXECUTION-NOTE.md) for people, tools and acceptance criteria. The [recovery guide](recovery/README.md) covers both a source rebuild and restoration from a separately obtained, authorized database backup.
 
 [Download the self-contained recovery kit](recovery-archives/2026-11-25/Backstage_Recovery_Kit.zip) · [ZIP SHA-256](recovery-archives/2026-11-25/SHA256SUMS) · [component manifest](recovery/RECOVERY-MANIFEST.md)
 
-To repeat the offline check from a repository checkout, run `python3 recovery/scripts/validate.py`. Packaging checks verified all 63 fictional Dotes and the exact permission-filtered positions for Melu (6 private-group), Jessi (14 public) and Cyrus (20 public). A clean PostgreSQL rebuild and historical backup restoration remain untested. Recovery of the original 15-turn conversation requires an authorized original or backup. The [AI Rep portability addendum](recovery/AI_Rep_Portability.md) describes future community custody and handoff tests.
+To repeat the offline check from a repository checkout, run `python3 recovery/scripts/validate.py`. Packaging checks verified all 63 fictional Dotes and the exact permission-filtered positions for Melu (6 private-group), Jessi (14 public) and Cyrus (20 public). A November 26 PostgreSQL 17.11 rehearsal rebuilt the fictional database and restored its dump into a second database. Historical backup restoration remains unverified. Recovery of the original 15-turn conversation requires an authorized original or backup. The [AI Rep portability addendum](recovery/AI_Rep_Portability.md) describes future community custody and handoff tests.
 
 ### Reconstructing n8n
 
