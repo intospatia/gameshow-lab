@@ -14,7 +14,7 @@ docker run --rm --network none --user postgres --cap-drop ALL \
   --security-opt no-new-privileges --entrypoint /bin/sh \
   --mount "type=bind,src=$repo/recovery,dst=/kit,readonly" \
   --mount "type=bind,src=$work/seed.sql,dst=/tmp/seed.sql,readonly" \
-  postgres:17.11-bookworm -ec '
+  postgres:17.11-bookworm@sha256:665dc7b37ac52a17e298511414c21d23ffa4e6a6ef6225b3e5d59c7afb35e994 -ec '
     dir=$(mktemp -d)
     export PGHOST="$dir"
     initdb -D "$dir/data" --no-locale --encoding=UTF8 --auth-local=trust --auth-host=reject > /dev/null
