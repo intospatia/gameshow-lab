@@ -2,17 +2,29 @@
 
 **Working experiments toward the AI that represents you.**
 
-This is Gameshow's **private development laboratory**, not the public Gameshow product. It holds prototypes, research-informed interaction design, data schemas, test fixtures, integration notes, and architectural decisions for participant-controlled AI Representatives (AI Reps).
+What should an AI Representative (AI Rep) do when someone changes their mind about a story it can use? Gameshow Lab is a public record of experiments with that question. It includes the Casting Call voice prompts, the Backstage data model, three saved n8n workflows, and 63 fictional Dotes. A Dote is a structured account of an experience. Each fictional record carries separate settings for who may see it and whether a Rep may use it.
 
-Gameshow is a playful app and game-based competition to build the AI that represents you. The Lab explores how that becomes possible while preserving authorship, consent, provenance, and portability.
+[Visit Gameshow Lab](https://gameshow.app/lab/) for the story behind the work, or [try the permission experiment](https://gameshow.app/lab/edition/index.html) to see what changes when someone withdraws a Dote from their Rep.
+
+## Start here
+
+With Git and Python 3.8 or later, you can reproduce the first result on your own computer. After downloading the repository, the check runs offline and needs no provider accounts.
+
+```sh
+git clone https://github.com/intospatia/gameshow-lab.git
+cd gameshow-lab
+python3 recovery/scripts/validate.py
+```
+
+The check compares all 63 fictional Dotes to their sources. It finds 14 stories Jessi’s Rep can use in public and 20 for Cyrus. Melu’s Rep can use six in a private group. [Read the test that prompted these checks](demos/ai-reps/permissions.md) or [inspect the three workflows](n8n/README.md).
 
 ## Reconstructing Backstage
 
-The November 25, 2026 recovery kit can reconstruct the fictional Backstage development baseline while the Supabase project is paused. Start with the [executive note](recovery/EXECUTION-NOTE.md) for people, tools and acceptance criteria. The [recovery guide](recovery/README.md) covers both a source rebuild and restoration from a separately obtained, authorized database backup.
+The November 25, 2026 recovery kit can reconstruct the fictional Backstage development baseline while the Supabase project is paused. Start with the [executive note](recovery/EXECUTION-NOTE.md) for people, tools and acceptance criteria. The dated kit preserves the instructions from when the Lab was private. The repository now publishes the full fictional kit so others can reproduce its tests. The [recovery guide](recovery/README.md) covers both a source rebuild and restoration from a separately obtained, authorized database backup.
 
 [Download the self-contained recovery kit](recovery-archives/2026-11-25/Backstage_Recovery_Kit.zip) · [ZIP SHA-256](recovery-archives/2026-11-25/SHA256SUMS) · [component manifest](recovery/RECOVERY-MANIFEST.md)
 
-To repeat the offline check from a repository checkout, run `python3 recovery/scripts/validate.py`. Packaging checks verified all 63 fictional Dotes and the exact permission-filtered positions for Melu (6 private-group), Jessi (14 public) and Cyrus (20 public). A clean PostgreSQL rebuild and historical backup restoration remain untested. Recovery of the original 15-turn conversation requires an authorized original or backup. The [AI Rep portability addendum](recovery/AI_Rep_Portability.md) describes future community custody and handoff tests.
+To repeat the offline check from a repository checkout, run `python3 recovery/scripts/validate.py`. Packaging checks verified all 63 fictional Dotes and the exact permission-filtered positions for Melu (6 private-group), Jessi (14 public) and Cyrus (20 public). A [subsequent PostgreSQL rehearsal](https://github.com/intospatia/gameshow-lab/actions/runs/45885083180) rebuilt the fictional database and restored a dump of that database. Restoration from a historical participant or provider backup has yet to be verified. Recovery of the original 15-turn conversation requires an authorized original or backup. The [AI Rep portability addendum](recovery/AI_Rep_Portability.md) describes future community custody and handoff tests.
 
 ### Reconstructing n8n
 
@@ -49,7 +61,7 @@ Three separate, **authenticated and private** ElevenLabs voice Reps demonstrate 
 | Jessi, Second Act | 21 | 14 | Public + Rep-use Yes only |
 | Cyrus, Third Act | 35 | 20 | Public + Rep-use Yes only |
 
-**Why Jessi and Cyrus are Public-only:** Early automated tests passed while Jessi's Rep still paraphrased a `My group` Dote in response to a request for public use. We corrected the *data supplied to the model*, not just its instructions: only Public/Rep-Yes records are now loaded. Targeted tests passed afterward, and their responses were inspected. All remaining Dotes stay private in Supabase.
+**Why Jessi and Cyrus are Public-only:** Early automated tests passed while Jessi's Rep still paraphrased a `My group` Dote in response to a request for public use. We corrected the *data supplied to the model*, not just its instructions: only Public/Rep-Yes records are now loaded. Targeted tests passed afterward, and their responses were inspected. The other fictional records are excluded from those two voice Reps’ snapshots. All 63 source records are available here for reproducing the tests.
 
 - [Start with the AI Rep demos and test guide](demos/ai-reps/README.md)
 - [Permission boundaries and the leakage finding](demos/ai-reps/permissions.md)
@@ -83,7 +95,7 @@ Fictional Rep demonstrations (separate authenticated ElevenLabs agents)
     Jessi: 14 Public + Rep Yes Dotes -> static voice snapshot
     Cyrus: 20 Public + Rep Yes Dotes -> static voice snapshot
 
-All other sample Dotes remain private in Supabase; no live per-audience retrieval yet
+The public fixtures include all 63 samples. The voice Reps use fixed subsets.
 
 Planned, not connected end-to-end
     Authorized automatic ingest -> participant review / approval
@@ -106,9 +118,11 @@ See [ADR 0002: replaceable on-demand GPU compute](docs/decisions/0002-replaceabl
 
 ## Boundaries
 
-**Private, development-only.** Use only fictional or deliberately authorized, non-sensitive adult test material. No youth outreach or real participant onboarding is authorized by these demos. Do not put credentials, raw participant transcripts, model weights, or backups into GitHub.
+The source and fictional fixtures are public. The hosted voice Reps and service accounts still require authorization. Audience labels such as `My group` are inputs to the tests and apply whenever a demo Rep uses a record. Use fictional data for public demonstrations. Keep credentials, participant transcripts, and operational backups out of the repository.
 
 A conversation is **not** an approved Dote. An unapproved draft is **not** permission for an AI Rep to use it. A Dote's visibility setting and its Rep-use permission are **separate**. A knowledge snapshot is not live or automatically revocable. Do not claim controls have been implemented until they have been verified.
 
-**License:** Not selected for this repository. The separate canonical Dotes framework and fictional sample corpus have their own attribution and license. Keep this repository private until its licensing and release scope are reviewed.
+## Licensing
+
+The Lab has no repository-wide license. The fictional Dotes corpus is by Michael Robbins, published by Into Spatia under [CC BY 4.0](recovery/source/dotes/LICENSE). The [Dotes project](https://github.com/intospatia/dotes) documents its own licensing and attribution.
 

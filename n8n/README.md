@@ -45,7 +45,7 @@ flowchart TD
 
 ## Restore from an empty workspace
 
-1. Check out the private Gameshow Lab repo. For a hosted restore, create an empty n8n project where you can create workflows and credentials. For the closest version match, use the pinned self-hosted drill below. Record the version actually used if Cloud offers a newer one.
+1. Check out the [public Gameshow Lab repository](https://github.com/intospatia/gameshow-lab). For a hosted restore, create an empty n8n project where you can create workflows and credentials. For the closest version match, use the pinned self-hosted drill below. Record the version actually used if Cloud offers a newer one.
 2. Open a **new blank workflow** for each row of the inventory. In the workflow menu choose **Import from File**, select that row's JSON, save, and leave it unpublished. Use only the three files in [workflows/](workflows/). The older [03 snapshot](casting-call-03-backstage-queue-draft.json) is a historical copy with a Pod-specific URL. The dated Backstage ZIP predates this addendum.
 3. Count **5, 5 and 9 nodes**, respectively. Each graph has two named canvas groups, one manual trigger and one HTTP Request node. Workflow 03 also has four Supabase nodes. There are no schedules, inbound webhooks, sub-workflow references, community nodes, data tables or n8n Agent assets required by these graphs. Each graph calls Qwen through an ordinary HTTP Request node.
 4. For a source-only restore, stop here and leave provider bindings empty. For a functional test, configure the private bindings below, use fictional inputs and run one workflow at a time. Publishing is unnecessary.

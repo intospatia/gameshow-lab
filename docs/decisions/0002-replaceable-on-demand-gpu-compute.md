@@ -31,7 +31,7 @@ This is not a guarantee of instant failover. A machine without available capacit
 | Model weight files | **Yes** | Runpod network volume `rm9hutpbm3`, EU-RO-1 |
 | Serving / bootstrap source | **Yes** | Same network volume; tested v1 source now versioned under `runpod/templates/v1/` |
 | Pinned Ollama binary and Python environment | **Yes, with this setup** | Cached separately on the network volume; reused by the tested template |
-| Canonical prompts, schemas, decisions | **Yes** | Private GitHub repository |
+| Canonical prompts, schemas, decisions | **Yes** | [Gameshow Lab on GitHub](https://github.com/intospatia/gameshow-lab) |
 | Backstage conversation and draft database | **Yes** | Separate Supabase project |
 | GPU/CPU host and container filesystem | **No** | Disposable; template reconnects the cached runtime on a new Pod |
 | In-memory model preload / processes | **No** | Restart Ollama/gateway and prewarm |

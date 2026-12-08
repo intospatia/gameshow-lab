@@ -6,4 +6,4 @@ Working, bounded proof-of-concept experiences. Each demo must state what is actu
 - Casting Call voice and post-call intake are documented under [agents](../agents/) and [post-call handoff](../docs/postcall-handoff.md); an automated participant-approved end-to-end flow does not yet exist.
 - Arena is a planned part of the Gameshow experience, not a functioning Lab demo yet.
 
-**Private development workspace.** No real participant or minor information should be used in these demos. Fictional imported Dotes are not transcripts of historical voice sessions.
+**Public demo guides for fictional test cases.** The hosted voice Reps require authorization. No real participant or minor information should be used in these demos. Fictional imported Dotes are not transcripts of historical voice sessions.
