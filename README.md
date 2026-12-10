@@ -6,6 +6,12 @@ What should an AI Representative (AI Rep) do when someone changes their mind abo
 
 [Visit Gameshow Lab](https://gameshow.app/lab/) for the story behind the work, or [try the permission experiment](https://gameshow.app/lab/edition/index.html) to see what changes when someone withdraws a Dote from their Rep.
 
+## From Red Carpet to Gameshow
+
+In November 2024, Michael Robbins and the W3C Human-Centric AI Community Group discussed RADIAL ecosystems and the idea of an “Everyone App” that a community could own. Robbins’s November 7 presentation drew on his work with the Brightwood AI Club in Washington, D.C. He called the proposed app **Red Carpet**. A person would build a Rep from stories about their life and get to judge how well it represented them. [Read the illustrated presentation](https://github.com/intospatia/RADIAL/blob/main/presentation.md) · [Read the group's November meeting recap](https://lists.w3.org/Archives/Public/public-humancentricai/2024Nov/0001.html)
+
+Red Carpet became **Gameshow**. Slides 14–18 show what carried forward. **Casting Call** was the interview where people shaped their stories into Dotes. **Backstage** was where they reviewed the details and filled gaps. In **Game Show**, they challenged their Rep to get their story right. Gameshow kept the first two names and developed that challenge into the design for **the Arena**. This repository documents the later experiments with voice interviews, story permissions, and fictional Reps. [Explore the Lab’s community history](https://gameshow.app/lab/#community) · [See the archive’s provenance record](https://github.com/intospatia/RADIAL/blob/main/PROVENANCE.md)
+
 ## Start here
 
 With Git and Python 3.8 or later, you can reproduce the first result on your own computer. After downloading the repository, the check runs offline and needs no provider accounts.
